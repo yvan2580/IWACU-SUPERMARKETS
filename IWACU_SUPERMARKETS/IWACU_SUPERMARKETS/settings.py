@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'accounts',
     'access_control',
     'supermarkets',
+    'audit',
 ]
 
 MIDDLEWARE = [
