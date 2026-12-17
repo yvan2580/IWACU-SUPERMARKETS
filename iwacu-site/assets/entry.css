@@ -1,0 +1,349 @@
+/* Iwacu Landing Experience */
+.hero {
+  padding: clamp(32px, 6svh, 68px) 0 clamp(36px, 5svh, 56px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 56px);
+}
+
+.hero-copy h1 {
+  margin: 0 0 18px;
+  font: 700 var(--text-hero)/1.06 var(--display);
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.hero-copy h1 span {
+  color: var(--primary);
+}
+
+.hero-subtitle {
+  margin: 0 0 24px;
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
+  line-height: 1.65;
+}
+
+.hero-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.hero-search-input-wrap {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  color: var(--muted);
+}
+
+.hero-search-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.hero-search-input-wrap input::placeholder {
+  color: var(--placeholder);
+}
+
+.hero-search:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-meta {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+/* Editorial Ledger Panel (flat, non-nested) */
+.hero-ledger {
+  padding: 26px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lift);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ledger-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ledger-title {
+  font: 700 var(--text-lg)/1.2 var(--display);
+  color: var(--text);
+}
+
+.ledger-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-tint);
+  color: var(--primary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.ledger-list {
+  display: grid;
+  gap: 0;
+}
+
+.ledger-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ledger-row:first-child {
+  padding-top: 10px;
+}
+
+.ledger-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 12px;
+}
+
+.ledger-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--surface-muted);
+  color: var(--primary);
+}
+
+.ledger-icon.is-accent {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.ledger-row strong {
+  display: block;
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.ledger-row small {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.ledger-footer {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.ledger-footer strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sections */
+.section {
+  padding: clamp(36px, 5.5svh, 60px) 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-head {
+  max-width: 640px;
+  margin-bottom: 28px;
+}
+
+.section-head h2 {
+  margin: 0 0 10px;
+  font: 700 var(--text-2xl)/1.14 var(--display);
+  letter-spacing: -0.025em;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+}
+
+/* Editorial 3-column flow separated by hairline dividers */
+.steps-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.step-item {
+  padding: 24px 24px 24px 0;
+  border-right: 1px solid var(--border);
+}
+
+.step-item:not(:first-child) {
+  padding-left: 24px;
+}
+
+.step-item:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.step-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+.step-head svg {
+  flex-shrink: 0;
+}
+
+.step-item h3 {
+  margin: 0;
+  font: 700 var(--text-xl)/1.25 var(--display);
+}
+
+.step-item p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+/* Grounded Cypress CTA Banner */
+.cta-section {
+  padding: clamp(32px, 5svh, 52px) 0 clamp(44px, 6svh, 68px);
+}
+
+.cta-banner {
+  padding: clamp(28px, 4vw, 44px);
+  border-radius: 16px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cta-copy {
+  max-width: 560px;
+}
+
+.cta-copy h2 {
+  margin: 0 0 10px;
+  font: 700 var(--text-2xl)/1.15 var(--display);
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.cta-copy p {
+  margin: 0;
+  color: #d7e5dc;
+  font-size: var(--text-base);
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cta-banner .btn-primary {
+  background: #ffffff;
+  color: var(--primary);
+}
+
+.cta-banner .btn-outline {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta-banner .btn-primary:hover {
+    background: var(--surface-muted);
+  }
+  .cta-banner .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #ffffff;
+  }
+}
+
+@media (max-width: 920px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .steps-strip {
+    grid-template-columns: 1fr;
+  }
+  .step-item,
+  .step-item:not(:first-child) {
+    padding: 20px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .step-item:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-search {
+    border-radius: 16px;
+    padding: 8px;
+  }
+  .hero-search .btn {
+    width: 100%;
+  }
+}

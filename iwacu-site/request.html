@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#f4f7f5" />
+  <meta name="description" content="Track your Iwacu supermarket orders and manage saved delivery addresses." />
+  <title>Orders &amp; Addresses · Iwacu</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314533b'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M8 12l2-5h12l2 5M9 12v12h14V12M13 16v3m6-3v3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/tokens.css" />
+  <link rel="stylesheet" href="assets/market.css" />
+</head>
+<body class="orders-addresses-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a class="brand" href="market.html" aria-label="Iwacu Shops home">
+          <span class="brand-badge" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M3 9l2-5h14l2 5" />
+              <path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9" />
+              <path d="M9 20v-6h6v6" />
+            </svg>
+          </span>
+          <span class="wordmark">iwacu<span class="wordmark-dot">.</span></span>
+        </a>
+        <span class="market-pill">Market</span>
+      </div>
+
+      <nav class="site-nav" aria-label="Shop pages">
+        <a href="market.html">Listings</a>
+        <a href="product.html">Offer View</a>
+        <a href="request.html" aria-current="page">Orders &amp; Addresses</a>
+        <a href="checkout.html">Cart &amp; Checkout</a>
+        <a href="index.html">Iwacu home</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-outline" href="checkout.html">
+          <span>Cart</span>
+          <span class="basket-count" data-basket-count>0</span>
+        </a>
+        <a class="btn btn-primary" href="auth.html">Sign in</a>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M4 7h16" />
+          <path d="M4 12h16" />
+          <path d="M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="market.html">Listings</a>
+      <a href="product.html">Offer View</a>
+      <a href="request.html" aria-current="page">Orders &amp; Addresses</a>
+      <a href="checkout.html">Cart &amp; Checkout</a>
+      <a href="index.html">Iwacu home</a>
+      <div class="mobile-nav-actions">
+        <a class="btn btn-outline" href="checkout.html">Cart (<span data-basket-count>0</span>)</a>
+        <a class="btn btn-primary" href="auth.html">Sign in</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-title-block">
+        <h1>Orders &amp; saved addresses.</h1>
+        <p>Review orders placed across branches and save delivery addresses to your customer profile.</p>
+      </div>
+
+      <div class="two-col-layout">
+        <section class="panel-card" aria-label="Order history">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <h2 class="panel-heading" style="margin: 0;">Your orders</h2>
+            <a href="checkout.html" style="color: var(--primary); font-size: var(--text-sm); font-weight: 600;">Go to cart</a>
+          </div>
+          <div class="stack-list" id="orders-list"></div>
+        </section>
+
+        <section class="panel-card" aria-label="Saved addresses">
+          <h2 class="panel-heading">Saved addresses</h2>
+          <div class="stack-list address-list" id="address-list"></div>
+
+          <form class="form-grid" id="address-form" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="addr-label">Label</label>
+                <input id="addr-label" type="text" placeholder="Home or Office" />
+              </div>
+              <div class="field">
+                <label for="addr-type">Address type</label>
+                <select id="addr-type">
+                  <option value="delivery">Delivery</option>
+                  <option value="billing">Billing</option>
+                  <option value="both">Both</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="addr-recipient">Recipient name</label>
+                <input id="addr-recipient" type="text" placeholder="Aline Example" required />
+              </div>
+              <div class="field">
+                <label for="addr-phone">Phone number</label>
+                <input id="addr-phone" type="tel" inputmode="tel" placeholder="+250780000000" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="addr-district">District</label>
+                <input id="addr-district" type="text" placeholder="Gasabo" />
+              </div>
+              <div class="field">
+                <label for="addr-sector">Sector</label>
+                <input id="addr-sector" type="text" placeholder="Kimihurura" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="addr-street">Street address</label>
+                <input id="addr-street" type="text" placeholder="KG 11 Ave" />
+              </div>
+              <div class="field">
+                <label for="addr-notes">Delivery instructions</label>
+                <input id="addr-notes" type="text" placeholder="Call on arrival" />
+              </div>
+            </div>
+
+            <div class="form-actions-row">
+              <label class="default-check">
+                <input id="addr-default" type="checkbox" checked />
+                <span>Set as default address</span>
+              </label>
+
+              <button class="btn btn-primary" type="submit">Save address</button>
+            </div>
+            <div class="notice" id="address-notice" role="alert" aria-live="polite"></div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="wordmark">iwacu<span class="wordmark-dot">.</span></span>
+        <span>Independent local branches, one digital platform</span>
+      </div>
+      <div class="footer-links">
+        <a href="market.html">Listings</a>
+        <a href="product.html">Offer View</a>
+        <a href="request.html">Orders &amp; Addresses</a>
+        <a href="checkout.html">Cart &amp; Checkout</a>
+        <a href="index.html">Iwacu home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/api.js"></script>
+  <script src="assets/market.js"></script>
+</body>
+</html>

@@ -38,6 +38,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "api.middleware.CorsAllowedOriginsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -114,4 +115,10 @@ REST_FRAMEWORK = {
 
 # Same-site frontend deployment is easiest. Configure CORS/CSRF explicitly if frontend
 # and backend are hosted on different origins; do not use wildcard credentialed CORS.
+_default_cors = "http://127.0.0.1:5500,http://localhost:5500" if DEBUG else ""
+CORS_ALLOWED_ORIGINS = [
+    value.strip()
+    for value in os.environ.get("IWACU_CORS_ALLOWED_ORIGINS", _default_cors).split(",")
+    if value.strip() and value.strip() != "*"
+]
 CSRF_TRUSTED_ORIGINS = [value.strip() for value in os.environ.get("IWACU_CSRF_TRUSTED_ORIGINS", "").split(",") if value.strip()]

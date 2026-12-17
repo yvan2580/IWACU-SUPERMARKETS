@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#f4f7f5" />
+  <meta name="description" content="Discover local supermarket branches across Rwanda, browse live branch offers, and check out once with Iwacu." />
+  <title>Iwacu · Local supermarket branches, one place</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314533b'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M8 12l2-5h12l2 5M9 12v12h14V12M13 16v3m6-3v3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/tokens.css" />
+  <link rel="stylesheet" href="assets/entry.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Iwacu home">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M3 9l2-5h14l2 5" />
+            <path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9" />
+            <path d="M9 20v-6h6v6" />
+          </svg>
+        </span>
+        <span class="wordmark">iwacu<span class="wordmark-dot">.</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#how-it-works">How it works</a>
+        <a href="market.html">Browse listings</a>
+        <a href="request.html">Orders &amp; Addresses</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-outline" href="auth.html">Sign in</a>
+        <a class="btn btn-primary" href="market.html">Browse listings</a>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M4 7h16" />
+          <path d="M4 12h16" />
+          <path d="M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#how-it-works">How it works</a>
+      <a href="market.html">Browse listings</a>
+      <a href="request.html">Orders &amp; Addresses</a>
+      <div class="mobile-nav-actions">
+        <a class="btn btn-outline" href="auth.html">Sign in</a>
+        <a class="btn btn-primary" href="market.html">Browse listings</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Find neighborhood stores.<br />Shop branches in <span>one cart.</span></h1>
+          <p class="hero-subtitle">Iwacu connects independent supermarkets and neighborhood branches across Rwanda into a single catalog—so you can compare branch offers, fill one cart, and submit one combined checkout.</p>
+
+          <form class="hero-search" action="market.html" method="get" role="search">
+            <label class="hero-search-input-wrap" aria-label="Search products or supermarket branches">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input name="q" type="search" enterkeyhint="search" placeholder="Search rice, cooking oil, produce, or branch…" />
+            </label>
+            <button class="btn btn-primary" type="submit">Search listings</button>
+          </form>
+
+          <div class="hero-actions">
+            <a class="btn btn-outline btn-lg" href="market.html">Explore all branch offers</a>
+            <a class="btn btn-ghost btn-lg" href="auth.html?mode=signup">Create customer account</a>
+          </div>
+          <div class="hero-meta">One combined cart · Separate branch orders · Transparent RWF pricing</div>
+        </div>
+
+        <aside class="hero-ledger" aria-label="How combined checkout works">
+          <div class="ledger-head">
+            <span class="ledger-title">Combined Checkout</span>
+            <span class="ledger-tag">Multi-branch split</span>
+          </div>
+
+          <div class="ledger-list">
+            <div class="ledger-row">
+              <span class="ledger-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <div>
+                <strong>Browse live branch offers</strong>
+                <small>See exact selling prices, variants, and branches open online.</small>
+              </div>
+            </div>
+
+            <div class="ledger-row">
+              <span class="ledger-icon is-accent" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <circle cx="8" cy="21" r="1" />
+                  <circle cx="19" cy="21" r="1" />
+                  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+                </svg>
+              </span>
+              <div>
+                <strong>Build one shared cart</strong>
+                <small>Add items from multiple supermarket branches in a single session.</small>
+              </div>
+            </div>
+
+            <div class="ledger-row">
+              <span class="ledger-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                  <path d="m3.3 7 8.7 5 8.7-5" />
+                  <path d="M12 22V12" />
+                </svg>
+              </span>
+              <div>
+                <strong>Automatic branch fulfillment</strong>
+                <small>Checkout reserves stock and creates an order per branch.</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="ledger-footer">
+            <span>Many local branches</span>
+            <strong>1 checkout</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for neighborhood grocery and retail shopping.</h2>
+          <p>Customers move from live branch discovery to one server-backed cart, then track every branch order from their profile.</p>
+        </div>
+
+        <div class="steps-strip">
+          <article class="step-item">
+            <div class="step-head">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <h3>Search by product or branch</h3>
+            </div>
+            <p>Filter active categories or jump straight to a specific branch storefront to view its published offers.</p>
+          </article>
+
+          <article class="step-item">
+            <div class="step-head">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                <path d="M3 6h18" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+              <h3>Save addresses &amp; cart</h3>
+            </div>
+            <p>Your cart stays synced on your customer account across pages, grouped clearly by each supplying branch.</p>
+          </article>
+
+          <article class="step-item">
+            <div class="step-head">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+              <h3>Track split orders</h3>
+            </div>
+            <p>One checkout generates separate branch order numbers with reserved inventory and transparent status.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="businesses">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-copy">
+            <h2>Ready to shop across local branches?</h2>
+            <p>Browse active supermarket listings now or sign in to save delivery addresses and place a combined checkout.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="market.html">Browse listings</a>
+            <a class="btn btn-outline btn-lg" href="auth.html?mode=signup">Create account</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="wordmark">iwacu<span class="wordmark-dot">.</span></span>
+        <span>Independent local branches, one digital platform.</span>
+      </div>
+      <div class="footer-links">
+        <a href="market.html">Listings</a>
+        <a href="request.html">Orders &amp; Addresses</a>
+        <a href="checkout.html">Cart</a>
+        <a href="auth.html">Sign in</a>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/entry.js"></script>
+</body>
+</html>
