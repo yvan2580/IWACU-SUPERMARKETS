@@ -16,7 +16,18 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from supermarkets import api
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/auth/csrf/', api.csrf_token, name='api-csrf'),
+    path('api/auth/register/', api.register, name='api-register'),
+    path('api/auth/login/', api.sign_in, name='api-login'),
+    path('api/auth/me/', api.current_user, name='api-current-user'),
+    path('api/auth/logout/', api.sign_out, name='api-logout'),
+    path('api/businesses/', api.businesses, name='api-businesses'),
+    path('api/businesses/<slug:slug>/', api.business_detail, name='api-business-detail'),
+    path('api/products/', api.products, name='api-products'),
+    path('api/requests/', api.create_product_request, name='api-create-product-request'),
+    path('api/orders/', api.create_order, name='api-create-order'),
 ]

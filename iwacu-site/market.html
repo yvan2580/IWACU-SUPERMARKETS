@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f7fb" />
+  <meta name="description" content="Iwacu Shops — live product availability, smart-weighed stock, online requests, and checkout." />
+  <title>Shop Directory · Iwacu</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245bdb'/%3E%3Cpath fill='%23fff' d='M16 5l2.5 8.5L27 16l-8.5 2.5L16 27l-2.5-8.5L5 16l8.5-2.5z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/market.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a class="brand" href="market.html" aria-label="Iwacu Shops home">
+          <span class="brand-badge" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" focusable="false">
+              <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z" />
+            </svg>
+          </span>
+          <span class="wordmark">iwacu<span class="wordmark-dot">.</span></span>
+        </a>
+        <span class="market-pill">Shops</span>
+      </div>
+
+      <nav class="site-nav" aria-label="Shop pages">
+        <a href="market.html" aria-current="page">Directory</a>
+        <a href="product.html">Product View</a>
+        <a href="request.html">Shop Request</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="index.html">Iwacu home</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-outline" href="checkout.html">
+          <span>Basket</span>
+          <span class="basket-count" data-basket-count>0</span>
+        </a>
+        <a class="btn btn-primary" href="auth.html">Sign in</a>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M4 7h16" />
+          <path d="M4 12h16" />
+          <path d="M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="market.html" aria-current="page">Directory</a>
+      <a href="product.html">Product View</a>
+      <a href="request.html">Shop Request</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="index.html">Iwacu home</a>
+      <div class="mobile-nav-actions">
+        <a class="btn btn-outline" href="checkout.html">Basket (<span data-basket-count>0</span>)</a>
+        <a class="btn btn-primary" href="auth.html">Sign in</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="market-hero">
+        <div>
+          <h1>Discover local shops, all in <span>one place.</span></h1>
+          <p>Discover independent businesses, open their storefronts, and shop across stores in one checkout.</p>
+        </div>
+
+          <div class="telemetry-strip" aria-label="Iwacu marketplace">
+          <div class="telemetry-item">
+            <span>Partner Shops</span>
+            <strong data-business-count>Partner directory</strong>
+          </div>
+          <div class="telemetry-item">
+            <span>Digital Reach</span>
+            <strong>One shared platform</strong>
+          </div>
+          <div class="telemetry-item">
+            <span>Local Offers</span>
+            <strong>Easy discovery</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Filter products">
+        <div class="toolbar-top">
+          <label class="search-box" aria-label="Search products">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input id="search-input" type="search" placeholder="Search business name, category, or location…" />
+          </label>
+
+          <div class="toolbar-controls">
+          <span class="market-pill">Independent businesses</span>
+          </div>
+        </div>
+
+        <div class="category-pills" id="category-pills" role="group" aria-label="Business categories"></div>
+      </section>
+
+      <div class="directory-meta">
+        <span id="directory-count">Loading directory…</span>
+        <a href="auth.html" style="color: var(--mint); font-weight: 600;">List your business on Iwacu</a>
+      </div>
+
+      <section class="product-grid" id="product-grid" aria-live="polite"></section>
+
+      <section class="request-banner">
+        <div>
+          <h2>Bring your business online.</h2>
+          <p>Create a storefront customers can discover and shop.</p>
+        </div>
+        <a class="btn btn-primary" href="auth.html">Become a partner</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="wordmark">iwacu<span class="wordmark-dot">.</span></span>
+        <span>Iwacu Shops · Independent local businesses, one digital platform</span>
+      </div>
+      <div class="footer-links">
+        <a href="market.html">Directory</a>
+        <a href="product.html">Product View</a>
+        <a href="request.html">Requests</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="index.html">Iwacu home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/api.js"></script>
+  <script src="assets/market.js"></script>
+</body>
+</html>
+
+
+

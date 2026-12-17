@@ -27,6 +27,13 @@ class Supermarket(BaseModel):
     registration_number = models.CharField(max_length=80, unique=True, null=True, blank=True)
     contact_email = models.EmailField(blank=True)
     contact_phone = models.CharField(max_length=20, blank=True)
+    category = models.CharField(max_length=100, default='General merchandise')
+    opening_hours = models.CharField(max_length=180, blank=True)
+    listing_management = models.CharField(
+        max_length=20,
+        choices=[('business', 'Managed by business'), ('iwacu', 'Managed by Iwacu')],
+        default='business',
+    )
     website = models.URLField(blank=True)
     description = models.TextField(blank=True)
     default_currency = models.CharField(max_length=3, default='RWF')
@@ -57,6 +64,7 @@ class Branch(BaseModel):
     cell = models.CharField(max_length=100, blank=True)
     village = models.CharField(max_length=100, blank=True)
     street_address = models.CharField(max_length=255, blank=True)
+    opening_hours = models.CharField(max_length=180, blank=True)
     latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     is_headquarters = models.BooleanField(default=False)
@@ -236,3 +244,110 @@ class EmployeeBranchAssignment(BaseModel):
         )
     class Meta:
         ordering = ['-start_date']
+
+
+class Product(BaseModel):
+    supermarket = models.ForeignKey(
+        Supermarket, on_delete=models.CASCADE, related_name='products'
+    )
+    branch = models.ForeignKey(
+        Branch, on_delete=models.SET_NULL, null=True, blank=True, related_name='products'
+    )
+    name = models.CharField(max_length=180)
+    slug = models.SlugField(max_length=180)
+    category = models.CharField(max_length=100)
+    description = models.TextField(blank=True)
+    unit_label = models.CharField(max_length=100, blank=True)
+    price = models.DecimalField(max_digits=12, decimal_places=2)
+    stock_quantity = models.PositiveIntegerField(default=0)
+    image_url = models.URLField(blank=True)
+    is_published = models.BooleanField(default=False)
+
+    def __str__(self):
+        return f'{self.name} - {self.supermarket.business_name}'
+
+    class Meta:
+        ordering = ['name']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['supermarket', 'slug'], name='unique_product_slug_per_business'
+            )
+        ]
+
+
+class Order(BaseModel):
+    class Status(models.TextChoices):
+        RECEIVED = 'received', 'Received'
+        ACCEPTED = 'accepted', 'Accepted'
+        CANCELLED = 'cancelled', 'Cancelled'
+
+    class PaymentMethod(models.TextChoices):
+        MOBILE_MONEY = 'mobile_money', 'Mobile Money'
+        BANK_CARD = 'bank_card', 'Bank card'
+        CASH_ON_DELIVERY = 'cash_on_delivery', 'Cash on delivery'
+
+    reference = models.CharField(max_length=24, unique=True)
+    customer = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
+        null=True, blank=True, related_name='marketplace_orders'
+    )
+    customer_name = models.CharField(max_length=180)
+    customer_email = models.EmailField(blank=True)
+    customer_phone = models.CharField(max_length=20)
+    delivery_address = models.CharField(max_length=255, blank=True)
+    payment_method = models.CharField(max_length=24, choices=PaymentMethod.choices)
+    payment_status = models.CharField(max_length=20, default='unpaid')
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.RECEIVED)
+    total = models.DecimalField(max_digits=12, decimal_places=2)
+
+    def __str__(self):
+        return self.reference
+
+    class Meta:
+        ordering = ['-created_at']
+
+
+class OrderItem(BaseModel):
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
+    supermarket = models.ForeignKey(
+        Supermarket, on_delete=models.PROTECT, related_name='order_items'
+    )
+    product = models.ForeignKey(Product, on_delete=models.PROTECT, related_name='order_items')
+    product_name = models.CharField(max_length=180)
+    unit_price = models.DecimalField(max_digits=12, decimal_places=2)
+    quantity = models.PositiveIntegerField()
+
+    def __str__(self):
+        return f'{self.quantity} × {self.product_name} ({self.order.reference})'
+
+    class Meta:
+        ordering = ['created_at']
+
+
+class ProductRequest(BaseModel):
+    class Fulfillment(models.TextChoices):
+        DELIVERY = 'delivery', 'Delivery'
+        PICKUP = 'pickup', 'Store pickup'
+
+    reference = models.CharField(max_length=24, unique=True)
+    customer = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
+        null=True, blank=True, related_name='product_requests'
+    )
+    product_name = models.CharField(max_length=180)
+    category = models.CharField(max_length=100)
+    quantity = models.CharField(max_length=80)
+    fulfillment = models.CharField(max_length=20, choices=Fulfillment.choices)
+    preferred_window = models.CharField(max_length=80, blank=True)
+    fulfillment_note = models.CharField(max_length=255)
+    status = models.CharField(
+        max_length=24,
+        choices=[('received', 'Received'), ('reviewing', 'Reviewing'), ('fulfilled', 'Fulfilled'), ('closed', 'Closed')],
+        default='received',
+    )
+
+    def __str__(self):
+        return f'{self.reference} · {self.product_name}'
+
+    class Meta:
+        ordering = ['-created_at']
