@@ -35,6 +35,8 @@ def membership_has_permission(membership, permission_code):
         return False
     if not membership.user.is_active:
         return False
+    if membership.supermarket.status != 'active':
+        return False
     return MembershipRole.objects.filter(
         membership=membership,
         membership__status='active',

@@ -40,23 +40,25 @@ def assign_platform_role(actor, target_user, role):
             'is_active': True,
         }
     )
+    changed = created or not assignment.is_active
     if not created and not assignment.is_active:
         assignment.is_active = True
         assignment.assigned_by = actor
         assignment.full_clean()
         assignment.save()
-    record_audit_event(
-        actor=actor,
-        action='platform.role.assigned',
+    if changed:
+        record_audit_event(
+            actor=actor,
+            action='platform.role.assigned',
         scope='platform',
         target=assignment,
-        details={
-            'target_user_id': str(target_user.pk),
-            'target_email': target_user.email,
-            'role_code': role.code,
-            'role_name': role.name,
-        }
-    )
+            details={
+                'target_user_id': str(target_user.pk),
+                'target_email': target_user.email,
+                'role_code': role.code,
+                'role_name': role.name,
+            }
+        )
     return assignment
 
 @transaction.atomic
@@ -218,22 +220,22 @@ def assign_membership_role(actor_membership, target_membership, role):
         membership=target_membership,
         role=role
     ).first()
+    if assignment and assignment.is_active:
+        return assignment
     if assignment:
-        if assignment.is_active:
-            return assignment
         assignment.is_active = True
         assignment.assigned_by = actor_membership.user
         assignment.full_clean()
         assignment.save()
-        return assignment
-    assignment = MembershipRole(
-        membership=target_membership,
-        role=role,
-        assigned_by=actor_membership.user,
-        is_active=True
-    )
-    assignment.full_clean()
-    assignment.save()
+    else:
+        assignment = MembershipRole(
+            membership=target_membership,
+            role=role,
+            assigned_by=actor_membership.user,
+            is_active=True
+        )
+        assignment.full_clean()
+        assignment.save()
     record_audit_event(
         actor=actor_membership.user,
         action='supermarket.role.assigned',
@@ -377,6 +379,12 @@ def create_supermarket_role(actor_membership, name, code, description='', permis
 
 @transaction.atomic
 def set_supermarket_role_permissions(actor_membership, role, permission_codes):
+    if (
+        actor_membership.status != TenantMembership.Status.ACTIVE
+        or not actor_membership.user.is_active
+        or actor_membership.supermarket.status != Supermarket.Status.ACTIVE
+    ):
+        raise PermissionDenied("Your supermarket access is inactive.")
     if not membership_has_permission(
         actor_membership,
         'roles.manage'
@@ -392,6 +400,8 @@ def set_supermarket_role_permissions(actor_membership, role, permission_codes):
         raise PermissionDenied(
             "You cannot modify roles belonging to another supermarket."
         )
+    if not role.is_active:
+        raise ValidationError("Inactive roles cannot be modified.")
     if role.is_system_role:
         raise PermissionDenied(
             "System roles cannot be modified through this operation."
