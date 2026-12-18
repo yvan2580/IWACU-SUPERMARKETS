@@ -174,12 +174,32 @@ async function syncSessionHeader() {
   });
 }
 
+function findCartItem(listingId) {
+  return (CURRENT_CART?.items || []).find((entry) => entry.listing === listingId) || null;
+}
+
 function renderListingCard(item) {
   const badge = listingStatusBadge(item);
   const idParam = encodeURIComponent(item.id);
   const branchParam = encodeURIComponent(item.branch);
   const branchLabel = [item.supermarket_name, item.branch_name].filter(Boolean).join(' · ');
   const variantLine = [item.variant_name, item.brand_name].filter(Boolean).join(' · ') || item.category_name;
+  const cartEntry = findCartItem(item.id);
+  const qtyNum = cartEntry ? Math.max(0, Number(cartEntry.quantity) || 0) : 0;
+
+  let actionControl = '';
+  if (item.is_active && item.online_available) {
+    if (cartEntry && qtyNum > 0) {
+      actionControl = `<div class="stepper stepper-sm" role="group" aria-label="Cart quantity for ${escapeHtml(item.product_name)}">
+        <button type="button" data-card-item-id="${escapeHtml(cartEntry.id)}" data-card-next-qty="${escapeHtml(formatQty(qtyNum - 1))}" aria-label="Decrease ${escapeHtml(item.product_name)}">−</button>
+        <span>${escapeHtml(formatQty(qtyNum))}</span>
+        <button type="button" data-card-item-id="${escapeHtml(cartEntry.id)}" data-card-next-qty="${escapeHtml(formatQty(qtyNum + 1))}" aria-label="Increase ${escapeHtml(item.product_name)}">+</button>
+      </div>`;
+    } else {
+      actionControl = `<button class="btn btn-primary btn-sm" type="button" data-add="${escapeHtml(item.id)}">Add</button>`;
+    }
+  }
+
   return `<article class="product-card">
     <div class="product-top">
       <div class="product-thumb" aria-hidden="true">${categoryIconSvg()}</div>
@@ -195,38 +215,65 @@ function renderListingCard(item) {
       <div class="price-block"><strong>${escapeHtml(formatMoney(item.selling_price, item.currency))}</strong></div>
       <div class="product-actions">
         <a class="btn btn-outline btn-sm" href="product.html?id=${idParam}">View offer</a>
-        ${item.is_active && item.online_available ? `<button class="btn btn-primary btn-sm" type="button" data-add="${escapeHtml(item.id)}">Add</button>` : ''}
+        ${actionControl}
       </div>
     </div>
   </article>`;
 }
 
-function wireQuickAdd(container, noticeEl) {
+function wireQuickAdd(container, noticeEl, onCartChange) {
   container.addEventListener('click', async (event) => {
-    const button = event.target.closest('[data-add]');
-    if (!button) return;
-    const original = button.textContent;
-    button.disabled = true;
-    button.textContent = 'Adding…';
+    const addButton = event.target.closest('[data-add]');
+    const stepButton = event.target.closest('[data-card-item-id]');
+    if (!addButton && !stepButton) return;
+
+    if (stepButton) {
+      const itemId = stepButton.dataset.cardItemId;
+      const nextQty = Number(stepButton.dataset.cardNextQty);
+      stepButton.disabled = true;
+      try {
+        if (nextQty <= 0) {
+          CURRENT_CART = await window.IwacuApi.del(`/cart/items/${encodeURIComponent(itemId)}/`);
+        } else {
+          CURRENT_CART = await window.IwacuApi.patch(`/cart/items/${encodeURIComponent(itemId)}/`, {
+            quantity: formatQty(nextQty),
+          });
+        }
+        checkoutIdempotencyKey = '';
+        updateBasketBadges();
+        if (noticeEl) {
+          noticeEl.dataset.state = 'success';
+          noticeEl.textContent = nextQty <= 0 ? 'Removed from your cart.' : 'Cart updated.';
+        }
+        onCartChange?.();
+      } catch (error) {
+        if (noticeEl) {
+          delete noticeEl.dataset.state;
+          noticeEl.textContent = error.message;
+        }
+        stepButton.disabled = false;
+      }
+      return;
+    }
+
+    const original = addButton.textContent;
+    addButton.disabled = true;
+    addButton.textContent = 'Adding…';
     try {
-      const cart = await addListingToCart(button.dataset.add, '1');
+      const cart = await addListingToCart(addButton.dataset.add, '1');
       if (!cart) return;
-      button.textContent = 'Added';
       if (noticeEl) {
         noticeEl.dataset.state = 'success';
         noticeEl.textContent = 'Added to your cart.';
       }
-      window.setTimeout(() => {
-        button.textContent = original;
-      }, 900);
+      onCartChange?.();
     } catch (error) {
-      button.textContent = original;
+      addButton.textContent = original;
+      addButton.disabled = false;
       if (noticeEl) {
         delete noticeEl.dataset.state;
         noticeEl.textContent = error.message;
       }
-    } finally {
-      button.disabled = false;
     }
   });
 }
@@ -238,17 +285,43 @@ function initCatalogPage() {
 
   const searchInput = document.querySelector('#search-input');
   const categoryBar = document.querySelector('#category-pills');
+  const branchSelect = document.querySelector('#branch-filter');
+  const visitBranchLink = document.querySelector('#visit-branch-link');
   const countLabel = document.querySelector('#directory-count');
   const stripCount = document.querySelector('[data-business-count]');
   const catalogNotice = document.querySelector('#catalog-notice');
 
   const enriched = LISTINGS.map(enrichListing);
-  const branchCount = new Set(enriched.map((item) => item.branch).filter(Boolean)).size;
+  const branchesMap = new Map();
+  for (const item of enriched) {
+    if (item.branch && !branchesMap.has(item.branch)) {
+      branchesMap.set(item.branch, [item.supermarket_name, item.branch_name].filter(Boolean).join(' · ') || 'Branch');
+    }
+  }
+  const branchCount = branchesMap.size;
 
   if (stripCount) {
     stripCount.textContent = catalogError
       ? 'Directory offline'
       : `${branchCount} active ${branchCount === 1 ? 'branch' : 'branches'}`;
+  }
+
+  let activeBranch = 'All';
+  if (branchSelect) {
+    const branchOptions = [...branchesMap.entries()]
+      .sort((a, b) => a[1].localeCompare(b[1]))
+      .map(([id, label]) => `<option value="${escapeHtml(id)}">${escapeHtml(label)}</option>`)
+      .join('');
+    branchSelect.innerHTML = `<option value="All">All branches (${branchCount})</option>${branchOptions}`;
+    branchSelect.addEventListener('change', () => {
+      activeBranch = branchSelect.value || 'All';
+      if (visitBranchLink) {
+        const showVisit = activeBranch !== 'All';
+        visitBranchLink.hidden = !showVisit;
+        if (showVisit) visitBranchLink.href = `store.html?branch=${encodeURIComponent(activeBranch)}`;
+      }
+      render();
+    });
   }
 
   let activeCategory = 'All';
@@ -280,6 +353,7 @@ function initCatalogPage() {
   function render() {
     const query = (searchInput?.value ?? '').trim().toLowerCase();
     const list = enriched.filter((item) => {
+      if (activeBranch !== 'All' && item.branch !== activeBranch) return false;
       if (activeCategory !== 'All' && item.category_name !== activeCategory) return false;
       if (query) {
         const hay = `${item.product_name} ${item.variant_name} ${item.supermarket_name} ${item.branch_name} ${item.category_name} ${item.brand_name}`.toLowerCase();
@@ -306,7 +380,7 @@ function initCatalogPage() {
   }
 
   searchInput?.addEventListener('input', render);
-  wireQuickAdd(grid, catalogNotice);
+  wireQuickAdd(grid, catalogNotice, render);
   render();
 }
 
@@ -358,8 +432,11 @@ async function initBusinessPage() {
     </div>
   </div>`;
 
-  productsHost.innerHTML = enriched.map(renderListingCard).join('');
-  wireQuickAdd(productsHost, document.querySelector('#store-notice'));
+  function renderStoreProducts() {
+    productsHost.innerHTML = enriched.map(renderListingCard).join('');
+  }
+  renderStoreProducts();
+  wireQuickAdd(productsHost, document.querySelector('#store-notice'), renderStoreProducts);
 }
 
 /* Listing Detail Page */

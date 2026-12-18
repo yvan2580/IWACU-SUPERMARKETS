@@ -32,7 +32,6 @@
 
       <nav class="site-nav" aria-label="Shop pages">
         <a href="market.html" aria-current="page">Listings</a>
-        <a href="product.html">Offer View</a>
         <a href="request.html">Orders &amp; Addresses</a>
         <a href="checkout.html">Cart &amp; Checkout</a>
         <a href="index.html">Iwacu home</a>
@@ -57,7 +56,6 @@
 
     <div class="mobile-nav" id="mobile-nav" hidden>
       <a href="market.html" aria-current="page">Listings</a>
-      <a href="product.html">Offer View</a>
       <a href="request.html">Orders &amp; Addresses</a>
       <a href="checkout.html">Cart &amp; Checkout</a>
       <a href="index.html">Iwacu home</a>
@@ -70,25 +68,13 @@
 
   <main>
     <div class="container">
-      <section class="market-hero">
+      <section class="market-header-bar">
         <div>
-          <h1>Discover branch offers, all in <span>one place.</span></h1>
-          <p>Compare live supermarket branch listings, jump into any storefront, and shop across branches in one cart.</p>
+          <h1>Branch offers in <span>one cart.</span></h1>
+          <p>Compare live supermarket branch listings and jump into any storefront.</p>
         </div>
-
-        <div class="telemetry-strip" aria-label="Iwacu marketplace">
-          <div class="telemetry-item">
-            <span>Active Branches</span>
-            <strong data-business-count>Branch directory</strong>
-          </div>
-          <div class="telemetry-item">
-            <span>Shopping Cart</span>
-            <strong>Synced to account</strong>
-          </div>
-          <div class="telemetry-item">
-            <span>Fulfillment</span>
-            <strong>Split by branch</strong>
-          </div>
+        <div class="market-header-meta">
+          <span class="market-pill" data-business-count>Branch directory</span>
         </div>
       </section>
 
@@ -103,7 +89,10 @@
           </label>
 
           <div class="toolbar-controls">
-            <span class="market-pill">Branch offers</span>
+            <select id="branch-filter" class="branch-select" aria-label="Filter by supermarket branch">
+              <option value="All">All branches</option>
+            </select>
+            <a id="visit-branch-link" class="btn btn-outline btn-sm" href="store.html" hidden>Visit branch</a>
           </div>
         </div>
 
@@ -136,7 +125,6 @@
       </div>
       <div class="footer-links">
         <a href="market.html">Listings</a>
-        <a href="product.html">Offer View</a>
         <a href="request.html">Orders &amp; Addresses</a>
         <a href="checkout.html">Cart &amp; Checkout</a>
         <a href="index.html">Iwacu home</a>
