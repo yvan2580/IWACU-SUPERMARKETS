@@ -4,7 +4,7 @@ from accounts.models import User
 from supermarkets.models import Supermarket, Branch
 from catalog.models import ProductCategory, UnitOfMeasure, Product, ProductVariant, TenantProduct, BranchListing
 from inventory.models import InventoryLocation, StockBalance, StockReservation
-from marketplace.models import ShoppingCart, CartItem, MarketplaceCheckout, Order
+from marketplace.models import ShoppingCart, CartItem, MarketplaceCheckout, Order, Coupon, CouponRedemption
 from marketplace.services import create_checkout_from_cart, change_order_status
 
 
@@ -65,3 +65,48 @@ class MarketplaceCheckoutTests(TestCase):
         self.assertEqual(balance.quantity_on_hand, Decimal("10"))
         self.assertEqual(balance.reserved_quantity, Decimal("0"))
 
+    def test_checkout_applies_coupon_and_distributes_discount(self):
+        coupon = Coupon.objects.create(
+            code="SAVE10",
+            discount_type=Coupon.DiscountType.PERCENT,
+            discount_value=Decimal("10.00"),
+            maximum_discount=Decimal("500.00"),
+            per_user_limit=1,
+        )
+        checkout = create_checkout_from_cart(
+            customer=self.customer,
+            cart=self.cart,
+            idempotency_key="coupon-checkout-1",
+            coupon_code="SAVE10",
+        )
+        self.assertEqual(checkout.discount_amount, Decimal("500.00"))
+        self.assertEqual(checkout.total_amount, Decimal("8700.00"))
+        self.assertEqual(
+            sum((order.discount_amount for order in checkout.orders.all()), Decimal("0.00")),
+            Decimal("500.00"),
+        )
+        self.assertEqual(CouponRedemption.objects.filter(coupon=coupon, user=self.customer).count(), 1)
+
+    def test_coupon_cannot_be_redeemed_twice_by_same_customer(self):
+        coupon = Coupon.objects.create(
+            code="ONCE",
+            discount_type=Coupon.DiscountType.FIXED,
+            discount_value=Decimal("100.00"),
+            per_user_limit=1,
+        )
+        first = create_checkout_from_cart(
+            customer=self.customer,
+            cart=self.cart,
+            idempotency_key="coupon-once-1",
+            coupon_code="ONCE",
+        )
+        # A fresh cart is required for another checkout.
+        second_cart = ShoppingCart.objects.create(user=self.customer)
+        CartItem.objects.create(cart=second_cart, listing=self.listing_a, quantity=1)
+        with self.assertRaises(Exception):
+            create_checkout_from_cart(
+                customer=self.customer,
+                cart=second_cart,
+                idempotency_key="coupon-once-2",
+                coupon_code="ONCE",
+            )

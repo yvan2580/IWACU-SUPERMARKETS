@@ -11,6 +11,10 @@ def selected_membership(request):
         return qs.filter(pk=membership_id).select_related("supermarket", "user").first()
     if supermarket_id:
         return qs.filter(supermarket_id=supermarket_id).select_related("supermarket", "user").first()
+    # A user with exactly one active supermarket membership can use it as the
+    # unambiguous default. Users with multiple memberships must select one.
+    if qs.count() == 1:
+        return qs.select_related("supermarket", "user").first()
     return None
 
 

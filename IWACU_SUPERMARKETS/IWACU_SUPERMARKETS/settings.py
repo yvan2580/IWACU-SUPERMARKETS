@@ -115,10 +115,17 @@ REST_FRAMEWORK = {
 
 # Same-site frontend deployment is easiest. Configure CORS/CSRF explicitly if frontend
 # and backend are hosted on different origins; do not use wildcard credentialed CORS.
-_default_cors = "http://127.0.0.1:5500,http://localhost:5500" if DEBUG else ""
+_default_cors = "http://127.0.0.1:5500,http://localhost:5500,https://yvan2580.github.io" if DEBUG else ""
 CORS_ALLOWED_ORIGINS = [
     value.strip()
     for value in os.environ.get("IWACU_CORS_ALLOWED_ORIGINS", _default_cors).split(",")
     if value.strip() and value.strip() != "*"
 ]
 CSRF_TRUSTED_ORIGINS = [value.strip() for value in os.environ.get("IWACU_CSRF_TRUSTED_ORIGINS", "").split(",") if value.strip()]
+
+# Keep the production password hasher unchanged, but use a fast hasher during
+# Django's automated test command to avoid spending test time on PBKDF2 work.
+# This branch is active only for `python manage.py test`.
+import sys as _sys
+if "test" in _sys.argv:
+    PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]

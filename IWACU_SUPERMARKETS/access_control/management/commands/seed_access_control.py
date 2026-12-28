@@ -16,6 +16,7 @@ PERMISSIONS = [
     ("platform.subscriptions.manage", "Manage partner subscriptions", "Subscriptions", "platform"),
     ("platform.payouts.manage", "Approve and manage seller payouts", "Finance", "platform"),
     ("platform.settings.manage", "Manage platform settings", "Settings", "platform"),
+    ("platform.catalog.manage", "Manage global product catalogue reference data", "Catalogue", "platform"),
     ("platform.audit.view", "View platform audit history", "Security", "platform"),
     ("platform.support.manage", "Manage platform support tickets", "Support", "platform"),
     # Supermarket
@@ -70,7 +71,7 @@ PLATFORM_ROLES = {
     "partnership-admin": {"name": "Partnership Admin", "description": "Manages supermarket partnerships.", "permissions": ["platform.partners.view", "platform.partners.approve", "platform.partners.suspend"]},
     "finance-admin": {"name": "Finance Admin", "description": "Manages IWACU financial operations.", "permissions": ["platform.finance.view", "platform.commissions.manage", "platform.subscriptions.manage", "platform.payouts.manage"]},
     "support-admin": {"name": "Support Admin", "description": "Handles platform support.", "permissions": ["platform.users.view", "platform.partners.view", "platform.support.manage"]},
-    "technical-admin": {"name": "Technical Admin", "description": "Manages platform settings and audit access.", "permissions": ["platform.settings.manage", "platform.audit.view"]},
+    "technical-admin": {"name": "Technical Admin", "description": "Manages platform settings and audit access.", "permissions": ["platform.settings.manage", "platform.audit.view", "platform.catalog.manage"]},
 }
 
 

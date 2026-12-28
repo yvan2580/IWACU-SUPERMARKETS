@@ -1,12 +1,13 @@
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
+
 from api.views import (
     RegisterAPIView, LoginAPIView, LogoutAPIView, MeAPIView,
     ProductCategoryViewSet, BrandViewSet, ProductViewSet,
     BranchListingViewSet, CartAPIView, CartItemAPIView,
-    CheckoutAPIView, MyOrdersAPIView, MyAddressViewSet,
-    SupermarketBranchViewSet, PlatformSupermarketListAPIView,
+    CheckoutAPIView, MyAddressViewSet, SupermarketBranchViewSet,
 )
+from api import resource_urls
 
 router = DefaultRouter()
 router.register("categories", ProductCategoryViewSet, basename="category")
@@ -24,7 +25,6 @@ urlpatterns = [
     path("cart/", CartAPIView.as_view(), name="api-cart"),
     path("cart/items/<uuid:item_id>/", CartItemAPIView.as_view(), name="api-cart-item"),
     path("checkout/", CheckoutAPIView.as_view(), name="api-checkout"),
-    path("orders/", MyOrdersAPIView.as_view(), name="api-my-orders"),
-    path("platform/supermarkets/", PlatformSupermarketListAPIView.as_view(), name="api-platform-supermarkets"),
     path("", include(router.urls)),
+    path("", include(resource_urls.urlpatterns)),
 ]

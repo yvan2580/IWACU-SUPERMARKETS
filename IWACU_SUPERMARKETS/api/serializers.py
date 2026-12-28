@@ -2,7 +2,7 @@ from rest_framework import serializers
 from accounts.models import User
 from supermarkets.models import Supermarket, Branch
 from catalog.models import ProductCategory, Brand, Product, ProductVariant, BranchListing
-from marketplace.models import ShoppingCart, CartItem, MarketplaceCheckout, Order, OrderItem
+from marketplace.models import ShoppingCart, CartItem, MarketplaceCheckout, Order, OrderItem, OrderAddress, OrderStatusHistory
 from customers.models import CustomerAddress, CustomerProfile
 from django.contrib.auth.password_validation import validate_password
 
@@ -95,13 +95,29 @@ class OrderItemSerializer(serializers.ModelSerializer):
         fields = ["id", "product_name_snapshot", "variant_name_snapshot", "quantity", "unit_price", "discount_amount", "tax_amount", "line_total"]
 
 
+class OrderAddressSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OrderAddress
+        fields = ["id", "address_type", "recipient_name", "phone_number", "country", "province", "district", "sector", "cell", "village", "street_address", "instructions"]
+        read_only_fields = fields
+
+
+class OrderStatusHistorySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OrderStatusHistory
+        fields = ["id", "old_status", "new_status", "note", "created_at"]
+        read_only_fields = fields
+
+
 class OrderSerializer(serializers.ModelSerializer):
     items = OrderItemSerializer(many=True, read_only=True)
+    addresses = OrderAddressSerializer(many=True, read_only=True)
+    status_history = OrderStatusHistorySerializer(many=True, read_only=True)
     supermarket_name = serializers.CharField(source="supermarket.business_name", read_only=True)
     branch_name = serializers.CharField(source="branch.branch_name", read_only=True)
     class Meta:
         model = Order
-        fields = ["id", "order_number", "supermarket_name", "branch_name", "source", "status", "currency", "subtotal", "tax_amount", "discount_amount", "delivery_fee", "total_amount", "items", "created_at"]
+        fields = ["id", "order_number", "supermarket_name", "branch_name", "source", "status", "currency", "subtotal", "tax_amount", "discount_amount", "delivery_fee", "total_amount", "items", "addresses", "status_history", "created_at"]
         read_only_fields = fields
 
 
@@ -109,7 +125,7 @@ class CheckoutSerializer(serializers.ModelSerializer):
     orders = OrderSerializer(many=True, read_only=True)
     class Meta:
         model = MarketplaceCheckout
-        fields = ["id", "checkout_number", "status", "currency", "subtotal", "delivery_amount", "tax_amount", "total_amount", "orders", "created_at"]
+        fields = ["id", "checkout_number", "status", "currency", "subtotal", "discount_amount", "delivery_amount", "tax_amount", "total_amount", "coupon_code", "orders", "created_at"]
         read_only_fields = fields
 
 
