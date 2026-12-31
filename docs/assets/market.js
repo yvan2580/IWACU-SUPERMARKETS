@@ -77,7 +77,14 @@ function totalCartCount(cart) {
 function updateBasketBadges() {
   const count = totalCartCount(CURRENT_CART);
   document.querySelectorAll('[data-basket-count]').forEach((el) => {
-    el.textContent = String(count);
+    const nextText = String(count);
+    const changed = el.textContent !== nextText;
+    el.textContent = nextText;
+    if (changed) {
+      el.classList.remove('is-updated');
+      void el.offsetWidth;
+      el.classList.add('is-updated');
+    }
   });
 }
 
@@ -134,6 +141,16 @@ function clearFieldErrorOnInput(form) {
   });
 }
 
+/* Sticky header scroll elevation */
+const marketHeader = document.querySelector('.site-header');
+if (marketHeader) {
+  const syncMarketHeader = () => {
+    marketHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+  };
+  syncMarketHeader();
+  window.addEventListener('scroll', syncMarketHeader, { passive: true });
+}
+
 /* Mobile menu toggle */
 const menuToggle = document.querySelector('.menu-toggle');
 const mobileNav = document.querySelector('#mobile-nav');
@@ -152,25 +169,11 @@ if (menuToggle && mobileNav) {
   });
 }
 
-async function syncSessionHeader() {
+function syncSessionHeader() {
   const authLinks = document.querySelectorAll('a[href="auth.html"]');
-  if (!CURRENT_USER || !authLinks.length) return;
-  const label = [CURRENT_USER.first_name, CURRENT_USER.last_name].filter(Boolean).join(' ').trim() || CURRENT_USER.email;
+  if (!window.IwacuApi.getToken() || !authLinks.length) return;
   authLinks.forEach((link) => {
-    if (!link.closest('.header-actions, .mobile-nav-actions')) return;
-    link.textContent = 'Sign out';
-    link.href = '#signout';
-    link.title = `Signed in as ${label}`;
-    link.addEventListener('click', async (event) => {
-      event.preventDefault();
-      try {
-        await window.IwacuApi.post('/auth/logout/', {});
-      } catch {
-        /* clear local token even if server already expired it */
-      }
-      window.IwacuApi.clearToken();
-      window.location.reload();
-    });
+    if (link.closest('.header-actions, .mobile-nav-actions')) link.remove();
   });
 }
 
@@ -286,6 +289,10 @@ function initCatalogPage() {
   const searchInput = document.querySelector('#search-input');
   const categoryBar = document.querySelector('#category-pills');
   const branchSelect = document.querySelector('#branch-filter');
+  const priceMinInput = document.querySelector('#price-min');
+  const priceMaxInput = document.querySelector('#price-max');
+  const availabilitySelect = document.querySelector('#availability-filter');
+  const sortSelect = document.querySelector('#sort-filter');
   const visitBranchLink = document.querySelector('#visit-branch-link');
   const countLabel = document.querySelector('#directory-count');
   const stripCount = document.querySelector('[data-business-count]');
@@ -352,9 +359,17 @@ function initCatalogPage() {
 
   function render() {
     const query = (searchInput?.value ?? '').trim().toLowerCase();
-    const list = enriched.filter((item) => {
+    const minPrice = Number(priceMinInput?.value);
+    const maxPrice = Number(priceMaxInput?.value);
+    let list = enriched.filter((item) => {
       if (activeBranch !== 'All' && item.branch !== activeBranch) return false;
       if (activeCategory !== 'All' && item.category_name !== activeCategory) return false;
+      const price = Number(item.selling_price);
+      if (priceMinInput?.value && Number.isFinite(minPrice) && price < minPrice) return false;
+      if (priceMaxInput?.value && Number.isFinite(maxPrice) && price > maxPrice) return false;
+      const online = Boolean(item.is_active && item.online_available);
+      if (availabilitySelect?.value === 'available' && !online) return false;
+      if (availabilitySelect?.value === 'ask' && online) return false;
       if (query) {
         const hay = `${item.product_name} ${item.variant_name} ${item.supermarket_name} ${item.branch_name} ${item.category_name} ${item.brand_name}`.toLowerCase();
         if (!hay.includes(query)) return false;
@@ -362,8 +377,20 @@ function initCatalogPage() {
       return true;
     });
 
+    switch (sortSelect?.value) {
+      case 'price-asc':
+        list = [...list].sort((a, b) => Number(a.selling_price) - Number(b.selling_price));
+        break;
+      case 'price-desc':
+        list = [...list].sort((a, b) => Number(b.selling_price) - Number(a.selling_price));
+        break;
+      case 'name-asc':
+        list = [...list].sort((a, b) => String(a.product_name || '').localeCompare(String(b.product_name || '')));
+        break;
+    }
+
     if (countLabel) {
-      countLabel.textContent = `${list.length} active branch ${list.length === 1 ? 'listing' : 'listings'}`;
+      countLabel.textContent = `${list.length} matching ${list.length === 1 ? 'listing' : 'listings'}`;
     }
 
     if (list.length === 0) {
@@ -380,6 +407,10 @@ function initCatalogPage() {
   }
 
   searchInput?.addEventListener('input', render);
+  priceMinInput?.addEventListener('input', render);
+  priceMaxInput?.addEventListener('input', render);
+  availabilitySelect?.addEventListener('change', render);
+  sortSelect?.addEventListener('change', render);
   wireQuickAdd(grid, catalogNotice, render);
   render();
 }
@@ -558,14 +589,75 @@ async function initOrdersAndAddressesPage() {
   const form = document.querySelector('#address-form');
   const addressesEl = document.querySelector('#address-list');
   const ordersEl = document.querySelector('#orders-list');
+  const activeOrdersEl = document.querySelector('#active-orders-list');
   if (!form || !addressesEl || !ordersEl) return;
 
+  const profileNameEl = document.querySelector('#profile-name');
+  const profileEmailEl = document.querySelector('#profile-email');
+  const profileAvatarEl = document.querySelector('#profile-avatar');
+  if (CURRENT_USER) {
+    const displayName = [CURRENT_USER.first_name, CURRENT_USER.last_name].filter(Boolean).join(' ').trim();
+    const name = displayName || CURRENT_USER.email || 'Iwacu customer';
+    if (profileNameEl) profileNameEl.textContent = name;
+    if (profileEmailEl) profileEmailEl.textContent = CURRENT_USER.email || 'Your Iwacu customer account';
+    if (profileAvatarEl) profileAvatarEl.textContent = name.split(/\s+/).map(part => part[0]).join('').slice(0, 2).toUpperCase();
+  }
+
   clearFieldErrorOnInput(form);
+
+  function setAddressField(id, value) {
+    const field = document.querySelector(`#${id}`);
+    if (field && value && !field.value.trim()) field.value = value;
+  }
+
+  async function initAddressAutocomplete() {
+    const key = window.IWACU_GOOGLE_MAPS_API_KEY;
+    const host = document.querySelector('#address-place-search');
+    const wrapper = document.querySelector('#address-place-field');
+    if (!key || !host || !wrapper) return;
+    wrapper.hidden = false;
+    try {
+      await new Promise((resolve, reject) => {
+        if (window.google?.maps?.importLibrary) return resolve();
+        window.__iwacuMapsReady = resolve;
+        window.__iwacuMapsFailed = reject;
+        const script = document.createElement('script');
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&v=weekly&loading=async&callback=__iwacuMapsReady`;
+        script.async = true;
+        script.onerror = () => reject(new Error('Google Maps could not load. Enter your address manually.'));
+        document.head.append(script);
+      });
+      const { PlaceAutocompleteElement } = await google.maps.importLibrary('places');
+      const autocomplete = new PlaceAutocompleteElement({ includedRegionCodes: ['rw'] });
+      autocomplete.setAttribute('aria-label', 'Search an address in Rwanda');
+      host.replaceChildren(autocomplete);
+      autocomplete.addEventListener('gmp-select', async ({ placePrediction }) => {
+        const place = placePrediction.toPlace();
+        await place.fetchFields({ fields: ['formattedAddress', 'addressComponents'] });
+        const components = place.addressComponents || [];
+        const component = (type) => components.find((item) => item.types.includes(type))?.longText || '';
+        const streetNumber = component('street_number');
+        const route = component('route');
+        const premise = component('premise') || component('subpremise');
+        const street = [streetNumber, route, premise].filter(Boolean).join(' ');
+        setAddressField('addr-street', street || place.formattedAddress || '');
+        setAddressField('addr-sector', component('sublocality_level_1') || component('sublocality') || component('neighborhood'));
+        setAddressField('addr-district', component('administrative_area_level_2') || component('locality'));
+      });
+    } catch (error) {
+      wrapper.hidden = true;
+      console.warn(error.message || 'Address suggestions are unavailable.');
+    }
+  }
 
   if (!window.IwacuApi.getToken()) {
     const signInHtml = `<div class="empty-state"><p>Sign in to view your orders and manage delivery addresses.</p><a class="btn btn-primary" href="${escapeHtml(authRedirectUrl())}">Sign in</a></div>`;
     ordersEl.innerHTML = signInHtml;
     addressesEl.innerHTML = signInHtml;
+    if (activeOrdersEl) activeOrdersEl.innerHTML = signInHtml;
+    if (profileNameEl) profileNameEl.textContent = 'Sign in to your profile';
+    if (profileEmailEl) profileEmailEl.textContent = 'Your account details, orders, and saved addresses will appear here.';
+    if (profileAvatarEl) profileAvatarEl.textContent = 'IW';
     form.querySelectorAll('input, select, textarea, button').forEach((el) => {
       el.disabled = true;
     });
@@ -576,11 +668,13 @@ async function initOrdersAndAddressesPage() {
     try {
       const orders = await window.IwacuApi.fetchAll('/orders/');
       if (!orders.length) {
-        ordersEl.innerHTML = `<div class="empty-state"><p>No orders placed yet.</p><a class="btn btn-outline" href="market.html">Browse listings</a></div>`;
+        if (activeOrdersEl) activeOrdersEl.innerHTML = `<div class="profile-empty"><span>Nothing on the way</span><p>Your active branch orders will appear here.</p></div>`;
+        ordersEl.innerHTML = `<div class="empty-state"><p>No past orders yet.</p><a class="btn btn-outline" href="market.html">Browse listings</a></div>`;
         return;
       }
-      ordersEl.innerHTML = orders
-        .map((order) => {
+      const activeStatuses = new Set(['pending', 'confirmed', 'accepted', 'processing', 'preparing', 'in_transit', 'en_route', 'ready', 'out_for_delivery']);
+      const isActive = order => activeStatuses.has(String(order.status || '').toLowerCase().replace(/[ -]+/g, '_'));
+      const renderOrder = (order) => {
           const itemSummary = (order.items || [])
             .map((i) => `${formatQty(i.quantity)} × ${i.product_name_snapshot}`)
             .join(', ');
@@ -590,10 +684,13 @@ async function initOrdersAndAddressesPage() {
               <small>${escapeHtml(order.branch_name)} · ${escapeHtml(formatMoney(order.total_amount, order.currency))}</small>
               ${itemSummary ? `<small>${escapeHtml(itemSummary)}</small>` : ''}
             </div>
-            <span class="stock-badge stock-in">${escapeHtml(order.status)}</span>
+            <span class="stock-badge ${isActive(order) ? 'stock-in' : 'stock-out'}">${escapeHtml(String(order.status || 'Unknown').replace(/_/g, ' '))}</span>
           </div>`;
-        })
-        .join('');
+        };
+      const activeOrders = orders.filter(isActive);
+      const pastOrders = orders.filter(order => !isActive(order));
+      if (activeOrdersEl) activeOrdersEl.innerHTML = activeOrders.length ? activeOrders.map(renderOrder).join('') : `<div class="profile-empty"><span>Nothing on the way</span><p>When a branch accepts an order, it will show here.</p></div>`;
+      ordersEl.innerHTML = pastOrders.length ? pastOrders.map(renderOrder).join('') : `<div class="profile-empty"><span>No past orders yet</span><p>Completed orders will be saved here.</p></div>`;
     } catch (error) {
       ordersEl.innerHTML = `<div class="empty-state"><p>${escapeHtml(error.message)}</p></div>`;
     }
@@ -693,6 +790,7 @@ async function initOrdersAndAddressesPage() {
   });
 
   await Promise.all([loadOrders(), loadAddresses()]);
+  initAddressAutocomplete();
 }
 
 /* Server-Side Cart & Combined Multi-Branch Checkout */
@@ -919,6 +1017,68 @@ async function initCheckoutPage() {
   await Promise.all([renderBasket(), loadDefaultAddressHint()]);
 }
 
+function initProfilePopover() {
+  document.querySelectorAll('.profile-icon-link').forEach((trigger, index) => {
+    const card = document.createElement('section');
+    card.className = 'profile-popover';
+    card.hidden = true;
+    card.setAttribute('aria-label', 'Profile summary');
+    card.innerHTML = `<div class="profile-popover-head"><span class="profile-popover-avatar">IW</span><div><strong>Iwacu profile</strong><small>Account summary</small></div><button type="button" class="profile-popover-close" aria-label="Close profile">×</button></div><div class="profile-popover-body"><p>Sign in to view account details, orders, and saved addresses.</p><a class="btn btn-primary btn-sm" href="${escapeHtml(authRedirectUrl())}">Sign in</a></div>`;
+    card.id = `profile-popover-${index}`;
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-controls', card.id);
+    trigger.insertAdjacentElement('afterend', card);
+
+    const close = () => { card.hidden = true; trigger.setAttribute('aria-expanded', 'false'); };
+    trigger.addEventListener('click', async (event) => {
+      event.preventDefault();
+      const opening = card.hidden;
+      document.querySelectorAll('.profile-popover').forEach(el => { el.hidden = true; });
+      if (!opening) { trigger.setAttribute('aria-expanded', 'false'); return; }
+      card.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      const body = card.querySelector('.profile-popover-body');
+      if (window.IwacuApi.getToken()) {
+        body.innerHTML = '<p>Loading your account…</p>';
+        try {
+          const [me, orders, addresses] = await Promise.all([
+            window.IwacuApi.get('/auth/me/'),
+            window.IwacuApi.fetchAll('/orders/'),
+            window.IwacuApi.fetchAll('/addresses/'),
+          ]);
+          const user = me?.user || {};
+          const name = [user.first_name, user.last_name].filter(Boolean).join(' ').trim() || user.email || 'Iwacu customer';
+          const activeStatuses = new Set(['pending','confirmed','accepted','processing','preparing','in_transit','en_route','ready','out_for_delivery']);
+          const active = orders.filter(order => activeStatuses.has(String(order.status || '').toLowerCase().replace(/[ -]+/g,'_')));
+          const addr = addresses.find(item => item.is_default) || addresses[0];
+          const addressText = addr ? [addr.street_address, addr.sector, addr.district].filter(Boolean).join(', ') : 'No saved address';
+          const recent = orders[0];
+          card.querySelector('.profile-popover-avatar').textContent = name.split(/\s+/).map(part => part[0]).join('').slice(0,2).toUpperCase();
+          card.querySelector('.profile-popover-head strong').textContent = name;
+          card.querySelector('.profile-popover-head small').textContent = user.email || 'Customer account';
+          body.innerHTML = `<div class="profile-popover-stat"><span>Orders on the way</span><strong>${active.length}</strong></div><div class="profile-popover-row"><span>Latest order</span><strong>${recent ? escapeHtml(recent.order_number || recent.status || 'Order') : 'No orders yet'}</strong></div><div class="profile-popover-row"><span>Saved address</span><strong>${escapeHtml(addressText)}</strong></div><a class="btn btn-primary btn-sm" href="request.html">Open profile</a><button type="button" class="btn btn-outline btn-sm profile-signout">Sign out</button>`;
+        } catch (error) { body.innerHTML = `<p>${escapeHtml(error.message || 'Could not load your profile.')}</p><a class="btn btn-outline btn-sm" href="request.html">Open profile</a><button type="button" class="btn btn-outline btn-sm profile-signout">Sign out</button>`; }
+      }
+    });
+    card.addEventListener('click', async (event) => {
+      if (!event.target.closest('.profile-signout')) return;
+      const button = card.querySelector('.profile-signout');
+      if (button) button.disabled = true;
+      try {
+        await window.IwacuApi.post('/auth/logout/', {});
+      } catch {
+        /* clear the local session even if the mock or backend has expired */
+      }
+      window.IwacuApi.clearToken();
+      window.location.assign('auth.html');
+    });
+    card.querySelector('.profile-popover-close').addEventListener('click', close);
+    document.addEventListener('click', event => { if (!card.hidden && !card.contains(event.target) && !trigger.contains(event.target)) close(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !card.hidden) { close(); trigger.focus(); } });
+  });
+}
+
 async function startMarketPages() {
   const catalogTasks = [
     window.IwacuApi.fetchAll('/listings/'),
@@ -944,6 +1104,7 @@ async function startMarketPages() {
 
   updateBasketBadges();
   syncSessionHeader();
+  initProfilePopover();
   initCatalogPage();
   await initBusinessPage();
   await initProductPage();

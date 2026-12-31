@@ -1,7 +1,6 @@
 (() => {
-  const host = window.location.hostname || '127.0.0.1';
-  const metaBase = document.querySelector('meta[name="iwacu-api-base"]')?.content?.trim();
-  const base = (window.IWACU_API_BASE || metaBase || `${window.location.protocol}//${host}:8000/api/v1`).replace(/\/$/, '');
+  const localHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+  const base = String(window.IWACU_API_BASE || (localHost ? `${window.location.origin}/api/v1` : '')).replace(/\/$/, '');
   const TOKEN_KEY = 'iwacu_bearer_token_v1';
 
   function getToken() {
@@ -45,6 +44,7 @@
   }
 
   async function request(path, options = {}) {
+    if (!base) throw new Error('Iwacu services are not connected yet.');
     const method = (options.method || 'GET').toUpperCase();
     const headers = new Headers(options.headers || {});
     const token = getToken();
@@ -61,7 +61,7 @@
     try {
       response = await fetch(url, init);
     } catch {
-      throw new Error('Iwacu backend is unavailable. Start the Django server on port 8000.');
+      throw new Error('Iwacu service is currently unavailable.');
     }
     if (response.status === 204) {
       return null;

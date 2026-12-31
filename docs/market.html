@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="theme-color" content="#f4f7f5" />
-  <meta name="description" content="Browse active online branch listings across supermarkets on Iwacu." />
-  <title>Branch Listings · Iwacu</title>
+  <meta name="description" content="Discover independent local businesses and shop physical products from their storefronts on Iwacu." />
+  <title>Local businesses · Iwacu</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314533b'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M8 12l2-5h12l2 5M9 12v12h14V12M13 16v3m6-3v3'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,9 +32,6 @@
 
       <nav class="site-nav" aria-label="Shop pages">
         <a href="market.html" aria-current="page">Listings</a>
-        <a href="request.html">Orders &amp; Addresses</a>
-        <a href="checkout.html">Cart &amp; Checkout</a>
-        <a href="index.html">Iwacu home</a>
       </nav>
 
       <div class="header-actions">
@@ -42,6 +39,7 @@
           <span>Cart</span>
           <span class="basket-count" data-basket-count>0</span>
         </a>
+        <a class="profile-icon-link" href="request.html" aria-label="Profile" title="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></a>
         <a class="btn btn-primary" href="auth.html">Sign in</a>
       </div>
 
@@ -56,11 +54,9 @@
 
     <div class="mobile-nav" id="mobile-nav" hidden>
       <a href="market.html" aria-current="page">Listings</a>
-      <a href="request.html">Orders &amp; Addresses</a>
-      <a href="checkout.html">Cart &amp; Checkout</a>
-      <a href="index.html">Iwacu home</a>
       <div class="mobile-nav-actions">
         <a class="btn btn-outline" href="checkout.html">Cart (<span data-basket-count>0</span>)</a>
+        <a class="profile-icon-link" href="request.html" aria-label="Profile" title="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></a>
         <a class="btn btn-primary" href="auth.html">Sign in</a>
       </div>
     </div>
@@ -70,13 +66,22 @@
     <div class="container">
       <section class="market-header-bar">
         <div>
-          <h1>Branch offers in <span>one cart.</span></h1>
-          <p>Compare live supermarket branch listings and jump into any storefront.</p>
+          <span class="eyebrow">INDEPENDENT BUSINESSES, TOGETHER</span>
+          <h1>Find your next <span>local favorite.</span></h1>
+          <p>Explore neighborhood businesses, see what they sell, then shop across storefronts with one Iwacu checkout.</p>
         </div>
         <div class="market-header-meta">
-          <span class="market-pill" data-business-count>Branch directory</span>
+          <span class="market-pill" data-business-count>Local business directory</span>
         </div>
       </section>
+
+      <aside class="demo-preview-link" aria-label="Sample storefront preview">
+        <div>
+          <span class="demo-preview-label">Layout preview</span>
+          <p>See how one local market could appear on Iwacu.</p>
+        </div>
+        <a class="btn btn-outline" href="demo-market.html">View sample market</a>
+      </aside>
 
       <section class="toolbar" aria-label="Filter branch listings">
         <div class="toolbar-top">
@@ -96,12 +101,35 @@
           </div>
         </div>
 
-        <div class="category-pills" id="category-pills" role="group" aria-label="Product categories"></div>
+        <div class="listing-refinements" aria-label="Refine listings">
+          <label class="listing-price-field" for="price-min">
+            <span>Min price (RWF)</span>
+            <input id="price-min" type="number" min="0" step="100" inputmode="numeric" placeholder="Any" />
+          </label>
+          <label class="listing-price-field" for="price-max">
+            <span>Max price (RWF)</span>
+            <input id="price-max" type="number" min="0" step="100" inputmode="numeric" placeholder="Any" />
+          </label>
+          <select id="availability-filter" class="branch-select" aria-label="Filter by online availability">
+            <option value="all">Any availability</option>
+            <option value="available">Available online</option>
+            <option value="ask">Ask the branch</option>
+          </select>
+          <select id="sort-filter" class="branch-select" aria-label="Sort listings">
+            <option value="featured">Recommended order</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name-asc">Product name: A to Z</option>
+          </select>
+        </div>
+
+        <div class="filter-heading"><span>Browse by category</span><span>Physical products from local stores</span></div>
+        <div class="category-pills" id="category-pills" role="group" aria-label="Business categories"></div>
       </section>
 
       <div class="directory-meta">
-        <span id="directory-count">Loading listings…</span>
-        <a href="checkout.html" style="color: var(--primary); font-weight: 600;">Go to cart &amp; checkout</a>
+        <span id="directory-count">Finding local businesses…</span>
+        <a href="checkout.html" style="color: var(--primary); font-weight: 600;">View your basket</a>
       </div>
 
       <div class="notice" id="catalog-notice" role="status" aria-live="polite" style="margin-bottom: 12px;"></div>
@@ -109,10 +137,13 @@
 
       <section class="request-banner">
         <div>
-          <h2>Track your orders in one place.</h2>
-          <p>Sign in to view branch order statuses and manage saved delivery addresses.</p>
+          <h2>Bring your store online.</h2>
+          <p>Give your physical products a storefront and reach customers looking nearby.</p>
         </div>
-        <a class="btn btn-primary" href="request.html">Orders &amp; Addresses</a>
+        <div class="request-banner-actions">
+          <a class="btn btn-primary" href="auth.html">List your business</a>
+          <a class="request-banner-manage" href="market-manager.html">Already listed? Manage your market</a>
+        </div>
       </section>
     </div>
   </main>
@@ -125,7 +156,6 @@
       </div>
       <div class="footer-links">
         <a href="market.html">Listings</a>
-        <a href="request.html">Orders &amp; Addresses</a>
         <a href="checkout.html">Cart &amp; Checkout</a>
         <a href="index.html">Iwacu home</a>
       </div>

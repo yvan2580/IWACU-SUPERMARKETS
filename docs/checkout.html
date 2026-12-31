@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/tokens.css" />
   <link rel="stylesheet" href="assets/market.css" />
+  <link rel="stylesheet" href="assets/ops-pages.css" />
 </head>
 <body>
   <header class="site-header">
@@ -32,9 +33,6 @@
 
       <nav class="site-nav" aria-label="Shop pages">
         <a href="market.html">Listings</a>
-        <a href="request.html">Orders &amp; Addresses</a>
-        <a href="checkout.html" aria-current="page">Cart &amp; Checkout</a>
-        <a href="index.html">Iwacu home</a>
       </nav>
 
       <div class="header-actions">
@@ -42,6 +40,7 @@
           <span>Cart</span>
           <span class="basket-count" data-basket-count>0</span>
         </a>
+        <a class="profile-icon-link" href="request.html" aria-label="Profile" title="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></a>
         <a class="btn btn-primary" href="auth.html">Sign in</a>
       </div>
 
@@ -56,11 +55,9 @@
 
     <div class="mobile-nav" id="mobile-nav" hidden>
       <a href="market.html">Listings</a>
-      <a href="request.html">Orders &amp; Addresses</a>
-      <a href="checkout.html" aria-current="page">Cart &amp; Checkout</a>
-      <a href="index.html">Iwacu home</a>
       <div class="mobile-nav-actions">
         <a class="btn btn-outline" href="checkout.html">Cart (<span data-basket-count>0</span>)</a>
+        <a class="profile-icon-link" href="request.html" aria-label="Profile" title="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></a>
         <a class="btn btn-primary" href="auth.html">Sign in</a>
       </div>
     </div>
@@ -68,14 +65,14 @@
 
   <main>
     <div class="container">
-      <div class="page-title-block">
+      <div class="page-title-block checkout-title">
         <h1>Review cart &amp; checkout.</h1>
-        <p>Checkout groups your items by branch and creates separate supermarket orders while reserving stock.</p>
+        <p>One checkout sends each branch its own order. Each market confirms fulfilment and delivery separately.</p>
       </div>
 
-      <div class="two-col-layout">
-        <section class="panel-card" aria-label="Shopping cart items">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+      <div class="two-col-layout checkout-layout">
+        <section class="panel-card checkout-cart-panel" aria-label="Shopping cart items">
+          <div class="checkout-section-head">
             <h2 class="panel-heading" style="margin: 0;">Your Cart</h2>
             <a href="market.html" style="color: var(--primary); font-size: var(--text-sm); font-weight: 600;">+ Add more offers</a>
           </div>
@@ -89,16 +86,16 @@
           </div>
         </section>
 
-        <section class="panel-card" aria-label="Combined checkout">
-          <h2 class="panel-heading" style="margin-bottom: 14px;">Marketplace Checkout</h2>
+        <section class="panel-card checkout-form-panel" aria-label="Combined checkout">
+          <h2 class="panel-heading" style="margin-bottom: 14px;">Delivery &amp; confirmation</h2>
           <form class="form-grid" id="checkout-form" novalidate>
             <div class="field">
               <label for="chk-note">Customer note <span>(optional)</span></label>
               <textarea id="chk-note" rows="3" placeholder="Delivery timing or gate instructions for the branch"></textarea>
-              <p class="field-hint" id="saved-address-hint"></p>
+              <p class="field-hint checkout-address-hint" id="saved-address-hint"></p>
             </div>
 
-            <p class="field-hint" style="margin: 0;">Submitting checkout creates branch orders with pending payment status; online payment collection is not connected yet.</p>
+            <p class="field-hint checkout-payment-note" style="margin: 0;">You’ll receive one order per branch. Delivery fees and branch acceptance are confirmed by each market. Payment is not collected online yet.</p>
 
             <button class="btn btn-primary" type="submit">Create checkout</button>
             <div class="notice" id="checkout-notice" role="alert" aria-live="polite"></div>
@@ -118,7 +115,6 @@
       </div>
       <div class="footer-links">
         <a href="market.html">Listings</a>
-        <a href="request.html">Orders &amp; Addresses</a>
         <a href="checkout.html">Cart &amp; Checkout</a>
         <a href="index.html">Iwacu home</a>
       </div>

@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="description" content="Track your Iwacu supermarket orders and manage saved delivery addresses." />
-  <title>Orders &amp; Addresses · Iwacu</title>
+  <title>Profile · Iwacu</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314533b'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M8 12l2-5h12l2 5M9 12v12h14V12M13 16v3m6-3v3'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/tokens.css" />
   <link rel="stylesheet" href="assets/market.css" />
+  <link rel="stylesheet" href="assets/ops-pages.css" />
 </head>
 <body class="orders-addresses-page">
   <header class="site-header">
@@ -32,9 +33,6 @@
 
       <nav class="site-nav" aria-label="Shop pages">
         <a href="market.html">Listings</a>
-        <a href="request.html" aria-current="page">Orders &amp; Addresses</a>
-        <a href="checkout.html">Cart &amp; Checkout</a>
-        <a href="index.html">Iwacu home</a>
       </nav>
 
       <div class="header-actions">
@@ -42,6 +40,7 @@
           <span>Cart</span>
           <span class="basket-count" data-basket-count>0</span>
         </a>
+        <a class="profile-icon-link" href="request.html" aria-label="Profile" title="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></a>
         <a class="btn btn-primary" href="auth.html">Sign in</a>
       </div>
 
@@ -56,11 +55,9 @@
 
     <div class="mobile-nav" id="mobile-nav" hidden>
       <a href="market.html">Listings</a>
-      <a href="request.html" aria-current="page">Orders &amp; Addresses</a>
-      <a href="checkout.html">Cart &amp; Checkout</a>
-      <a href="index.html">Iwacu home</a>
       <div class="mobile-nav-actions">
         <a class="btn btn-outline" href="checkout.html">Cart (<span data-basket-count>0</span>)</a>
+        <a class="profile-icon-link" href="request.html" aria-label="Profile" title="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></a>
         <a class="btn btn-primary" href="auth.html">Sign in</a>
       </div>
     </div>
@@ -68,17 +65,21 @@
 
   <main>
     <div class="container">
-      <div class="page-title-block">
-        <h1>Orders &amp; saved addresses.</h1>
-        <p>Review orders placed across branches and save delivery addresses to your customer profile.</p>
-      </div>
+      <section class="profile-overview panel-card" aria-label="Profile information">
+        <div class="profile-avatar" aria-hidden="true" id="profile-avatar">IW</div>
+        <div class="profile-overview-copy"><span class="profile-kicker">CUSTOMER PROFILE</span><h2 id="profile-name">Your Iwacu account</h2><p id="profile-email">Your contact details and saved delivery information.</p></div>
+        <span class="profile-account-type">Customer account</span>
+      </section>
 
-      <div class="two-col-layout">
+      <div class="two-col-layout request-layout">
         <section class="panel-card" aria-label="Order history">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <h2 class="panel-heading" style="margin: 0;">Your orders</h2>
-            <a href="checkout.html" style="color: var(--primary); font-size: var(--text-sm); font-weight: 600;">Go to cart</a>
+            <h2 class="panel-heading" style="margin: 0;">Active branch orders</h2>
+            <a href="checkout.html" style="color: var(--primary); font-size: var(--text-sm); font-weight: 600;">Open cart</a>
           </div>
+          <p class="profile-panel-note">A shared checkout can create one order for each market branch. Their statuses update independently.</p>
+          <div class="stack-list" id="active-orders-list"></div>
+          <h2 class="panel-heading profile-past-heading">Past orders</h2>
           <div class="stack-list" id="orders-list"></div>
         </section>
 
@@ -124,6 +125,12 @@
               </div>
             </div>
 
+            <div class="field address-place-field" id="address-place-field" hidden>
+              <label for="address-place-search">Find your address</label>
+              <div id="address-place-search"></div>
+              <p class="field-hint">Choose a suggestion to fill the address fields. You can edit them before saving.</p>
+            </div>
+
             <div class="form-row-2">
               <div class="field">
                 <label for="addr-street">Street address</label>
@@ -158,7 +165,6 @@
       </div>
       <div class="footer-links">
         <a href="market.html">Listings</a>
-        <a href="request.html">Orders &amp; Addresses</a>
         <a href="checkout.html">Cart &amp; Checkout</a>
         <a href="index.html">Iwacu home</a>
       </div>
@@ -166,6 +172,7 @@
   </footer>
 
   <script src="assets/api.js"></script>
+  <script src="assets/maps-config.js"></script>
   <script src="assets/market.js"></script>
 </body>
 </html>

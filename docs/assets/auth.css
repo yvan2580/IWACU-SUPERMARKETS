@@ -1,5 +1,8 @@
 /* Iwacu Auth — Kigali Market Paper & Cypress */
 body {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
   display: grid;
   place-items: center;
   padding: clamp(10px, 2dvh, 24px) 20px;
@@ -11,28 +14,45 @@ body {
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   width: min(1120px, 100%);
-  min-height: min(640px, calc(100dvh - 40px));
+  height: min(720px, calc(100dvh - 40px));
+  min-height: min(600px, calc(100dvh - 40px));
   overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 22px;
+  box-shadow: 0 28px 76px rgba(20, 58, 38, .12), 0 3px 12px rgba(20,58,38,.04);
 }
 
 .form-side {
   grid-row: 1;
   min-width: 0;
+  min-height: 0;
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   padding: clamp(22px, 3.2dvh, 38px) clamp(24px, 4vw, 52px) 62px;
-  background: var(--surface);
+  background: linear-gradient(145deg, #fff 0%, #fbfcfb 100%);
   transition:
     opacity 0.28s var(--ease-out) 0.12s,
     transform 0.45s var(--ease-panel) 0.12s,
     visibility 0s linear 0s;
+}
+
+@media (min-width: 768px) and (max-height: 850px) {
+  .form-side { padding-top: 20px; padding-bottom: 54px; }
+  .signup-side .welcome { margin-bottom: 6px; }
+  .signup-side .form-wrap h1 { font-size: 1.75rem; }
+  .signup-side .form-subtitle { margin-bottom: 10px; font-size: 1rem; line-height: 1.4; }
+  .signup-side .field { margin-bottom: 7px; }
+  .signup-side .field label,.signup-side .label-row label { margin-bottom: 3px; }
+  .signup-side .input-wrap { min-height: 40px; }
+  .signup-side .form-options { margin: 8px 0 10px; }
+  .signup-side .switch-copy { margin-top: 10px; }
+  .signup-side .form-footer { padding-top: 10px; padding-bottom: 10px; }
 }
 
 .signin-side {
@@ -288,6 +308,8 @@ body {
   background: transparent;
   color: var(--primary);
   font: 700 var(--text-sm) var(--font);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 
@@ -325,11 +347,14 @@ body {
   flex-direction: column;
   justify-content: space-between;
   gap: 18px;
-  background: linear-gradient(155deg, #14533b 0%, #0f3d2b 62%, #0a2b1e 100%);
+  background: linear-gradient(155deg, #185c41 0%, #10442f 62%, #0b3324 100%);
   border-radius: 0 14px 14px 0;
   color: #ffffff;
   transition: left 0.65s var(--ease-panel), border-radius 0.65s var(--ease-panel);
 }
+
+.cover-panel::before { content: ''; position: absolute; top: 14%; right: -18%; width: 72%; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.17); border-radius: 50%; box-shadow: 0 0 0 24px rgba(255,255,255,.04), 0 0 0 48px rgba(255,255,255,.025); pointer-events: none; }
+.cover-panel::after { content: ''; position: absolute; inset: auto 28px 70px auto; width: 96px; height: 96px; border: 1px solid rgba(255,255,255,.14); border-radius: 24px; transform: rotate(12deg); pointer-events: none; }
 
 .auth-shell.is-signup .cover-panel {
   left: 0;
@@ -366,6 +391,7 @@ body {
   font: 700 clamp(2.125rem, 3.8vw, 3rem)/1.08 var(--display);
   letter-spacing: -0.03em;
   color: #ffffff;
+  text-wrap: balance;
 }
 
 .cover-message h2 span {
@@ -450,6 +476,9 @@ body {
 
 @media (max-width: 767px) {
   body {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
     display: block;
     padding: 0;
     background: var(--surface);
@@ -457,10 +486,12 @@ body {
   .auth-shell {
     display: flex;
     flex-direction: column;
-    min-height: 100dvh;
+    height: 100dvh;
+    min-height: 0;
     border: 0;
     border-radius: 0;
     overflow: visible;
+    box-shadow: none;
   }
   .cover-panel {
     position: relative;
@@ -469,6 +500,7 @@ body {
     width: 100%;
     padding: calc(14px + env(safe-area-inset-top, 0px)) 20px 14px;
     border-radius: 0 !important;
+    background: linear-gradient(145deg, #185c41, #0b3324);
     transition: none;
   }
   .cover-stage,
@@ -477,9 +509,13 @@ body {
   }
   .form-side {
     flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
     padding: 24px 20px 20px;
     transition: none;
   }
+  .form-side::-webkit-scrollbar { display: none; }
   .auth-shell:not(.is-signup) .signup-side,
   .auth-shell.is-signup .signin-side {
     display: none;

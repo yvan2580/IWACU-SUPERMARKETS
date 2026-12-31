@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Platform admin · Iwacu</title>
+  <link rel="stylesheet" href="assets/tokens.css" />
+  <link rel="stylesheet" href="assets/admin.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="index.html">iwacu<span>.</span></a>
+    <p class="side-label">PLATFORM</p>
+    <a class="nav-item active" href="#overview">Overview</a>
+    <a class="nav-item" href="#businesses">Businesses</a>
+    <div class="side-foot"><span class="admin-dot"></span>Internal workspace</div>
+  </aside>
+
+  <main class="workspace" id="overview">
+    <header class="topbar"><div><div class="crumb">IWACU / PLATFORM</div><h1>Admin overview</h1></div><a href="index.html" class="exit-link">Back to storefront</a></header>
+    <section class="welcome-row"><div><h2>Good day, team.</h2><p>Review partner businesses and keep the marketplace current.</p></div><a class="btn btn-primary" href="market.html">Open marketplace</a></section>
+    <section class="metrics" aria-label="Marketplace summary">
+      <article class="metric"><span>Businesses</span><strong id="metric-total">—</strong><small>All registered partners</small></article>
+      <article class="metric"><span>Awaiting review</span><strong id="metric-pending">—</strong><small>Applications to assess</small></article>
+      <article class="metric"><span>Active storefronts</span><strong id="metric-active">—</strong><small>Visible to customers</small></article>
+    </section>
+    <section class="panel" id="businesses">
+      <div class="panel-heading"><div><p class="eyebrow">PARTNER MANAGEMENT</p><h2>Businesses</h2><p class="muted">Applications and storefront status across Iwacu.</p></div><button class="btn btn-outline" id="refresh" type="button">Refresh list</button></div>
+      <div class="notice" id="admin-notice" role="status">Loading marketplace records from Iwacu…</div>
+      <div class="table-tools" aria-label="Filter partner businesses">
+        <label class="admin-search" for="business-search">Search businesses<input id="business-search" type="search" placeholder="Name, location, or status" autocomplete="off" /></label>
+        <label class="admin-status-filter" for="business-status-filter">Status<select id="business-status-filter"><option value="all">All statuses</option><option value="pending">Awaiting review</option><option value="active">Active</option><option value="suspended">Suspended</option><option value="closed">Closed</option></select></label>
+        <span class="table-count" id="business-count" role="status" aria-live="polite">Businesses will appear here</span>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Business</th><th>Store link</th><th>Status</th><th>Registered</th><th>Next step</th></tr></thead><tbody id="business-rows"><tr><td colspan="5">Partner applications will appear here.</td></tr></tbody></table></div>
+    </section>
+    <section class="note-panel"><div class="note-icon">i</div><div><strong>Platform operations</strong><p>Business approvals, product listings, orders, and payouts will be managed from this workspace.</p></div></section>
+  </main>
+  <script src="assets/api.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f7f5" />
+  <meta name="description" content="Manage your Iwacu market listings and review store activity." />
+  <title>Market manager · Iwacu</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314533b'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M8 12l2-5h12l2 5M9 12v12h14V12M13 16v3m6-3v3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/tokens.css" />
+  <link rel="stylesheet" href="assets/market-manager.css" />
+</head>
+<body class="manager-page">
+  <aside class="manager-sidebar" aria-label="Market management">
+    <a class="manager-brand" href="index.html" aria-label="Iwacu home">iwacu<span>.</span></a>
+    <div class="manager-market-switcher"><span class="market-avatar" aria-hidden="true">MW</span><span><strong>Mwezi Home &amp; Living</strong><small>Owner workspace · Demo</small></span></div>
+    <p class="manager-nav-label">YOUR MARKET</p>
+    <nav class="manager-nav">
+      <a class="is-current" href="#overview" aria-current="page"><span aria-hidden="true">▦</span>Overview</a>
+      <a href="#inventory"><span aria-hidden="true">▤</span>Products <span class="nav-count" id="nav-product-count">6</span></a>
+      <a href="#analytics"><span aria-hidden="true">⌁</span>Analytics</a>
+    </nav>
+    <div class="manager-sidebar-foot"><span class="manager-live-dot"></span>Market workspace <span class="demo-tag">Demo</span></div>
+  </aside>
+
+  <main class="manager-main" id="overview">
+    <header class="manager-topbar">
+      <div><p class="manager-crumb">IWACU / MARKET OWNER</p><h1>Market overview</h1></div>
+      <div class="manager-top-actions"><a class="manager-text-link" href="market.html">Back to marketplace</a><a class="manager-store-link" href="demo-market.html">View storefront <span aria-hidden="true">↗</span></a></div>
+    </header>
+
+    <section class="manager-welcome" aria-labelledby="welcome-title">
+      <div><p class="manager-eyebrow">YOUR MARKET, AT A GLANCE</p><h2 id="welcome-title">Good morning, Mwezi.</h2><p>Keep your products current and see how your market is doing.</p></div>
+      <a class="manager-button manager-button-light" href="#new-product">Add a product <span aria-hidden="true">+</span></a>
+      <div class="welcome-mark" aria-hidden="true">M</div>
+    </section>
+
+    <div class="demo-notice" role="status"><span aria-hidden="true">i</span><p><strong>Local demo workspace.</strong> Product changes are saved in this browser. Sales and order figures below are sample data; they are not connected to live orders.</p></div>
+
+    <section class="manager-stats" aria-label="Market activity">
+      <article class="manager-stat"><div class="stat-label-row"><span>Store revenue</span><span class="stat-period">SAMPLE</span></div><strong id="stat-revenue">RWF 1,184,500</strong><small><span class="stat-trend">↑ 8.4%</span> compared with last period</small></article>
+      <article class="manager-stat"><div class="stat-label-row"><span>Orders received</span><span class="stat-period">SAMPLE</span></div><strong id="stat-orders">46</strong><small><span class="stat-trend">↑ 5</span> compared with last period</small></article>
+      <article class="manager-stat"><div class="stat-label-row"><span>Live products</span><span class="stat-period">YOUR LIST</span></div><strong id="stat-products">6</strong><small>Products shown in this demo inventory</small></article>
+      <article class="manager-stat"><div class="stat-label-row"><span>Low stock</span><span class="stat-period">YOUR LIST</span></div><strong id="stat-low-stock">2</strong><small>Items with 5 or fewer units</small></article>
+    </section>
+
+    <section class="manager-content-grid">
+      <section class="manager-panel analytics-panel" id="analytics" aria-labelledby="analytics-heading">
+        <div class="panel-heading manager-panel-heading"><div><p class="manager-eyebrow">SAMPLE ACTIVITY</p><h2 id="analytics-heading">Sales overview</h2></div><label class="period-control">Period<select id="analytics-period" aria-label="Choose analytics period"><option value="week">This week</option><option value="month">This month</option><option value="quarter">This quarter</option></select></label></div>
+        <div class="analytics-summary"><strong id="chart-revenue">RWF 1,184,500</strong><span id="chart-period-label">Revenue this week</span></div>
+        <div class="sales-chart" id="sales-chart" role="img" aria-label="Sample sales chart for this week"></div>
+        <div class="chart-legend"><span><i aria-hidden="true"></i>Orders by day · sample data</span><span id="chart-orders">46 orders</span></div>
+      </section>
+      <aside class="manager-panel stock-panel" aria-labelledby="stock-heading">
+        <div class="panel-heading manager-panel-heading"><div><p class="manager-eyebrow">INVENTORY CHECK</p><h2 id="stock-heading">Needs attention</h2></div><span class="attention-count" id="attention-count">2</span></div>
+        <p class="stock-intro">These items have five units or fewer in the demo inventory.</p>
+        <div id="low-stock-list" class="low-stock-list"></div>
+        <a class="manager-inline-link" href="#inventory">Review all products <span aria-hidden="true">→</span></a>
+      </aside>
+    </section>
+
+    <section class="manager-panel inventory-panel" id="inventory" aria-labelledby="inventory-heading">
+      <div class="panel-heading manager-panel-heading inventory-heading"><div><p class="manager-eyebrow">YOUR CATALOG</p><h2 id="inventory-heading">Products</h2><p class="panel-subtitle">Add and remove the physical products customers can find in your market.</p></div><a class="manager-button manager-button-primary" href="#new-product">Add product <span aria-hidden="true">+</span></a></div>
+
+      <details class="add-product-panel" id="new-product">
+        <summary><span class="add-summary-icon" aria-hidden="true">+</span><span><strong>Add a product</strong><small>Enter the name, category, price, and available stock.</small></span><span class="summary-caret" aria-hidden="true">⌄</span></summary>
+        <form id="product-form" class="product-form">
+          <label class="manager-field product-name-field">Product name<input name="name" maxlength="100" placeholder="e.g. Handwoven storage basket" required /></label>
+          <label class="manager-field">Category<select name="category" required><option value="">Choose category</option><option>Home &amp; living</option><option>Clothing</option><option>Food &amp; pantry</option><option>Electronics</option><option>Personal care</option><option>Other</option></select></label>
+          <label class="manager-field">Variant or size<input name="variant" maxlength="60" placeholder="e.g. Medium · Natural" /></label>
+          <label class="manager-field">Price (RWF)<input name="price" type="number" min="1" step="1" inputmode="numeric" placeholder="18500" required /></label>
+          <label class="manager-field">Stock on hand<input name="stock" type="number" min="0" step="1" inputmode="numeric" placeholder="12" required /></label>
+          <div class="product-form-actions"><button class="manager-button manager-button-primary" type="submit">Save product</button><button class="manager-button manager-button-quiet" type="button" id="cancel-add">Cancel</button></div>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </details>
+
+      <div class="inventory-toolbar"><label class="inventory-search" for="product-search"><span aria-hidden="true">⌕</span><input id="product-search" type="search" placeholder="Search your products" autocomplete="off" /></label><label class="inventory-filter" for="category-filter"><span>Category</span><select id="category-filter"><option value="all">All products</option></select></label><span class="inventory-count" id="inventory-count" role="status" aria-live="polite">6 products</span></div>
+      <div class="inventory-table-wrap"><table class="inventory-table"><thead><tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col">Stock</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="product-rows"></tbody></table></div>
+      <div class="inventory-empty" id="inventory-empty" hidden><span aria-hidden="true">▤</span><strong>No products match</strong><p>Try another search, or add a product to your market.</p></div>
+    </section>
+
+    <footer class="manager-footer"><span>Iwacu market owner workspace</span><a href="demo-market.html">Open sample storefront <span aria-hidden="true">↗</span></a></footer>
+  </main>
+  <script src="assets/market-manager.js"></script>
+</body>
+</html>

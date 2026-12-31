@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f7f5" />
+  <meta name="description" content="A fictional sample storefront showing how a local market can appear on Iwacu." />
+  <title>Sample market · Iwacu</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314533b'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M8 12l2-5h12l2 5M9 12v12h14V12M13 16v3m6-3v3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/tokens.css" />
+  <link rel="stylesheet" href="assets/market.css" />
+  <link rel="stylesheet" href="assets/demo-market.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a class="brand" href="market.html" aria-label="Iwacu listings">
+          <span class="brand-badge" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5"/><path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/><path d="M9 20v-6h6v6"/></svg></span>
+          <span class="wordmark">iwacu<span class="wordmark-dot">.</span></span>
+        </a>
+        <span class="market-pill">Market</span>
+      </div>
+      <nav class="site-nav" aria-label="Shop pages">
+        <a href="market.html">Listings</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-outline demo-cart-open" type="button" aria-label="Open cart, 0 items">Cart <span class="basket-count" data-demo-cart-count>0</span></button>
+        <a class="btn btn-primary" href="auth.html">Sign in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="demo-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="market.html">Businesses</a><span aria-hidden="true">/</span><span>Sample market</span></nav>
+      <div class="demo-notice"><span class="demo-notice-dot" aria-hidden="true"></span><strong>Storefront layout preview</strong><span>All business and product details below are fictional.</span><a href="market.html">Back to listings</a></div>
+
+      <section class="demo-store-hero" aria-labelledby="store-name">
+        <div class="demo-store-monogram" aria-hidden="true">MW</div>
+        <div class="demo-store-intro">
+          <div class="demo-store-kicker"><span>Home &amp; living</span><span class="demo-open"><i aria-hidden="true"></i> Open today</span></div>
+          <h1 id="store-name">Mwezi Home &amp; Living</h1>
+          <p>Useful pieces for the everyday home, sourced from Kigali makers and small workshops. Choose your item here, then contact the market about pickup or delivery.</p>
+          <div class="demo-store-meta"><span><b aria-hidden="true">⌖</b> Kacyiru, Kigali</span><span><b aria-hidden="true">✓</b> Independently run</span><span>8 products</span></div>
+        </div>
+        <div class="demo-store-actions"><a class="btn btn-primary" href="#sample-products">Browse products</a><a class="btn btn-outline" href="#market-details">Market details</a></div>
+      </section>
+
+      <div class="demo-shop-layout">
+        <section class="demo-products" id="sample-products" aria-labelledby="products-title">
+          <div class="demo-section-head"><div><span class="demo-overline">FROM THIS MARKET</span><h2 id="products-title">Made for your space</h2><p>Browse Mwezi’s homewares. Product availability is confirmed directly with the market.</p></div><span class="demo-result-count" data-demo-result-count>Showing 4 of 4</span></div>
+          <div class="demo-filter-row" role="group" aria-label="Filter products by category"><span class="demo-filter-label">Category</span><button type="button" class="demo-filter is-active" data-demo-filter="all" aria-pressed="true">All items</button><button type="button" class="demo-filter" data-demo-filter="Storage" aria-pressed="false">Storage</button><button type="button" class="demo-filter" data-demo-filter="Lighting" aria-pressed="false">Lighting</button><button type="button" class="demo-filter" data-demo-filter="Furniture" aria-pressed="false">Furniture</button><button type="button" class="demo-filter" data-demo-filter="Textiles" aria-pressed="false">Textiles</button></div>
+          <div class="demo-product-grid">
+            <article class="demo-product-card" data-category="Storage">
+              <div class="demo-product-art art-basket"><span class="art-label">MADE NEARBY</span><svg viewBox="0 0 180 150" role="img" aria-label="Illustration of a woven storage basket"><path d="M45 60h90l-9 62H54z"/><path d="M58 60c2-27 62-27 64 0"/><path d="M49 78h82M52 94h76M55 110h70M69 62l-5 57m23-58-1 60m23-60 4 59"/></svg></div>
+              <div class="demo-product-info"><span class="demo-product-category">Storage</span><h3>Nyota woven basket</h3><p>Handwoven sisal · Medium</p><div class="demo-stock">Available to ask about <span>Small batch</span></div><div class="demo-product-bottom"><strong>RWF 18,500</strong><button class="demo-add" data-demo-add="basket" type="button">Add to cart</button></div></div>
+            </article>
+            <article class="demo-product-card" data-category="Lighting">
+              <div class="demo-product-art art-lamp"><span class="art-label">MARKET PICK</span><svg viewBox="0 0 180 150" role="img" aria-label="Illustration of a ceramic table lamp"><path d="M61 48h58l-10 34H71zM90 82v33m-24 9h48M77 115h26"/><path d="M70 46c4-8 11-14 20-14s16 6 20 14"/></svg></div>
+              <div class="demo-product-info"><span class="demo-product-category">Lighting</span><h3>Imena ceramic lamp</h3><p>Glazed clay · Warm white</p><div class="demo-stock">Available to ask about <span>Made to order</span></div><div class="demo-product-bottom"><strong>RWF 42,000</strong><button class="demo-add" data-demo-add="lamp" type="button">Add to cart</button></div></div>
+            </article>
+            <article class="demo-product-card" data-category="Furniture">
+              <div class="demo-product-art art-table"><span class="art-label">SMALL BATCH</span><svg viewBox="0 0 180 150" role="img" aria-label="Illustration of a small wooden side table"><path d="M45 55h90v12H45zM53 67l6 57m68-57-6 57M73 67l-2 57m38-57 2 57"/><path d="M58 83h64"/></svg></div>
+              <div class="demo-product-info"><span class="demo-product-category">Furniture</span><h3>Akagera side table</h3><p>Solid eucalyptus · Natural finish</p><div class="demo-stock">Available to ask about <span>Limited pieces</span></div><div class="demo-product-bottom"><strong>RWF 76,000</strong><button class="demo-add" data-demo-add="table" type="button">Add to cart</button></div></div>
+            </article>
+            <article class="demo-product-card" data-category="Textiles">
+              <div class="demo-product-art art-linen"><span class="art-label">LOCAL TEXTILE</span><svg viewBox="0 0 180 150" role="img" aria-label="Illustration of folded home linen"><path d="M46 56h88l-8 19H54zM54 75h78l-9 18H61zM61 93h69l-8 19H68z"/><path d="M62 64h52m-39 21h44m-38 20h35"/></svg></div>
+              <div class="demo-product-info"><span class="demo-product-category">Textiles</span><h3>Inzira cotton throw</h3><p>Woven cotton · 130 × 180 cm</p><div class="demo-stock">Available to ask about <span>Ready in store</span></div><div class="demo-product-bottom"><strong>RWF 29,500</strong><button class="demo-add" data-demo-add="linen" type="button">Add to cart</button></div></div>
+            </article>
+          </div>
+          <div class="demo-more-products"><span>4 more products in this sample market</span><a href="#market-details">View market information</a></div>
+        </section>
+
+        <aside class="demo-market-aside" id="market-details" aria-label="Market information">
+          <section class="demo-info-card demo-about-card"><span class="demo-overline">ABOUT THE MARKET</span><h2>Thoughtful things, made close to home.</h2><p>Mwezi Home &amp; Living brings together practical home goods from independent makers. Visit the shop to see finishes and sizes in person.</p><div class="demo-detail-row"><span>Market type</span><strong>Homewares &amp; furnishings</strong></div></section>
+          <section class="demo-info-card"><span class="demo-overline">VISIT &amp; CONTACT</span><div class="demo-detail-row"><span>Location</span><strong>Kacyiru, KG 7 Ave<br/>Kigali, Rwanda</strong></div><div class="demo-detail-row"><span>Phone</span><strong>+250 780 000 042</strong></div><div class="demo-detail-row"><span>Opening hours</span><strong>Mon–Sat · 9:00–18:00<br/>Sunday · 10:00–14:00</strong></div><a class="demo-contact-link" href="tel:+250780000042">Call the market</a></section>
+          <section class="demo-fulfillment"><span class="demo-fulfillment-mark" aria-hidden="true">i</span><div><strong>Shopping on Iwacu</strong><p>Checkout once. Each market prepares and fulfills its own items.</p></div></section>
+        </aside>
+      </div>
+      <p class="demo-footnote">Demonstration only. Mwezi Home &amp; Living and every detail on this page are fictional.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><div class="footer-brand"><span class="wordmark">iwacu<span class="wordmark-dot">.</span></span><span>Independent local branches, one digital platform</span></div><div class="footer-links"><a href="market.html">Listings</a><a href="checkout.html">Cart &amp; Checkout</a><a href="index.html">Iwacu home</a></div></div></footer>
+  <div class="demo-cart-scrim" hidden></div>
+  <aside class="demo-cart" role="dialog" aria-modal="true" aria-labelledby="demo-cart-title" hidden>
+    <header class="demo-cart-head"><div><span class="demo-overline">YOUR BAG</span><h2 id="demo-cart-title">Your cart <span data-demo-cart-total-count>(0)</span></h2></div><button class="demo-cart-close" type="button" aria-label="Close cart">×</button></header>
+    <div class="demo-cart-body"><div class="demo-cart-empty"><span aria-hidden="true">□</span><h3>Your cart is empty</h3><p>Add a product and it will appear here.</p><button type="button" class="demo-empty-continue">Browse products</button></div><div class="demo-cart-items"></div></div>
+    <footer class="demo-cart-summary"><div><span>Subtotal</span><strong data-demo-cart-subtotal>RWF 0</strong></div><p>Delivery timing and fee are confirmed by the market.</p><button type="button" class="btn btn-primary demo-checkout" disabled>Checkout preview only</button></footer>
+  </aside>
+  <script src="assets/demo-market.js"></script>
+</body>
+</html>

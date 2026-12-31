@@ -130,6 +130,42 @@ main {
   gap: 10px;
 }
 
+.listing-refinements {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.listing-price-field {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.listing-price-field input {
+  width: 146px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: 600 var(--text-sm) var(--font);
+}
+
+.listing-price-field input:focus-visible,
+.listing-refinements select:focus-visible {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.listing-refinements select { min-width: 168px; }
+
 .category-pills {
   display: flex;
   flex-wrap: wrap;
@@ -170,6 +206,76 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
+.market-header-bar {
+  min-height: 220px;
+  padding: clamp(28px, 5vw, 58px);
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #f5faf6;
+  margin-bottom: 28px;
+  box-shadow: 0 16px 38px rgba(20, 83, 59, .07);
+}
+.market-header-bar::after { content: ""; position: absolute; width: 300px; height: 300px; right: -72px; bottom: -206px; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; box-shadow: 0 0 0 28px rgba(255,255,255,.045), 0 0 0 58px rgba(255,255,255,.03); pointer-events: none; }
+.market-header-bar > * { position: relative; z-index: 1; }
+.market-header-bar > div:first-child { max-width: 720px; }
+.market-header-bar .eyebrow { color: #d6e9db; margin-bottom: 10px; }
+.market-header-bar h1 { color: #fff; }
+.market-header-bar h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); letter-spacing: -.045em; }
+.market-header-bar h1 span { color: #b9dfc7; }
+.market-header-bar p { max-width: 620px; color: #e0ece3; font-size: 1.06rem; line-height: 1.65; }
+.market-header-meta .market-pill { color: #f5faf6; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.3); font-weight: 700; }
+.toolbar { gap: 18px; padding: 22px; border: 1px solid var(--border); border-radius: 16px; background: #fff; box-shadow: 0 12px 26px rgba(21,49,32,.045); }
+.search-box { border-radius: 10px; min-height: 50px; }
+.filter-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--text); font-size: .9rem; font-weight: 700; }
+.filter-heading span + span { color: var(--muted); font-size: .8rem; font-weight: 500; }
+.category-pills { gap: 9px; }
+.pill-btn { min-height: 40px; padding-inline: 14px; background: var(--surface); border-color: var(--border-strong); }
+.pill-btn.is-active { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.directory-meta { margin: 22px 2px 14px; }
+.business-card { gap: 13px; padding: 24px; min-height: 310px; border-radius: 15px; background: linear-gradient(155deg,#fff 72%,#f2f7f3); box-shadow: 0 12px 28px rgba(21,49,32,.055); transition: border-color 160ms ease, background-color 160ms ease; }
+.business-card:hover { border-color: var(--border-strong); background: var(--surface); }
+.business-card .business-mark { border-radius: 13px; background: var(--surface-tint); color: var(--primary); }
+.business-card .product-cat { margin-top: 2px; color: var(--primary); }
+.business-card h2 { font-size: 1.32rem; letter-spacing: -.025em; }
+.business-card p { max-width: 36ch; }
+.business-meta { border-top: 1px solid var(--border); padding-top: 10px; }
+.business-card .btn { align-self: flex-start; margin-top: 2px; }
+.request-banner { margin-top: 38px; padding: 28px 30px; background: var(--primary-hover); border-color: var(--primary-hover); color: #f5faf6; box-shadow: 0 16px 36px rgba(13,64,45,.14); }
+.request-banner h2 { color: #fff; }
+.request-banner p { color: #dcebe0; }
+.request-banner h2 { letter-spacing: -.025em; }
+.request-banner-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 9px; }
+.request-banner-manage { color: #e2eee6; font-size: var(--text-sm); font-weight: 600; text-underline-offset: 3px; }
+.request-banner-manage:hover { color: #fff; text-decoration: underline; }
+.business-profile { padding: clamp(24px, 4vw, 40px); background: var(--primary-hover); border-color: var(--primary-hover); color: #f5faf6; box-shadow: 0 18px 42px rgba(13,64,45,.15); }
+.business-profile h1 { color: #fff; }
+.business-profile p { color: #dcebe0; }
+.business-profile .business-mark { width: 68px; height: 68px; border-radius: 17px; font-size: 1.5rem; background: var(--surface); color: var(--primary); border: 1px solid var(--border); }
+.business-profile .product-cat { color: var(--primary); font-weight: 700; }
+.business-profile h1 { font-size: clamp(2rem, 3.5vw, 2.9rem); letter-spacing: -.04em; }
+.business-profile p { max-width: 60ch; }
+.business-meta { line-height: 1.8; }
+.demo-preview-link { margin: -8px 0 22px; padding: 15px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.demo-preview-link p { margin: 3px 0 0; color: var(--text-secondary); font-size: var(--text-sm); }
+.demo-preview-label { color: var(--primary); font-size: var(--text-xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.section-head { margin: 34px 2px 16px; }
+.section-head p { max-width: 68ch; }
+@media (max-width: 720px) {
+  .demo-preview-link { align-items: flex-start; flex-direction: column; }
+  .market-header-bar { min-height: 0; padding: 26px 20px; }
+  .market-header-bar h1 { font-size: 2.15rem; }
+  .market-header-meta { width: 100%; }
+  .filter-heading { align-items: flex-start; flex-direction: column; gap: 2px; }
+  .toolbar { padding: 14px; }
+  .listing-refinements { align-items: stretch; }
+  .listing-price-field { flex: 1 1 120px; }
+  .listing-price-field input,.listing-refinements select { width: 100%; min-width: 0; }
+  .business-card { min-height: 0; }
+}
+
 /* Catalog Grid */
 .product-grid {
   display: grid;
@@ -179,15 +285,17 @@ main {
 }
 
 .product-card {
-  padding: 20px;
+  padding: 22px;
   border-radius: 14px;
   background: var(--surface);
   border: 1px solid var(--border);
+  box-shadow: 0 10px 24px rgba(21,49,32,.05);
   display: flex;
   flex-direction: column;
   gap: 12px;
   min-width: 0;
-  transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
+  transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 220ms var(--ease-out);
+  animation: iwacu-fade-up 400ms var(--ease-out) both;
 }
 
 .product-top {
@@ -216,6 +324,7 @@ main {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 260ms var(--ease-out);
 }
 
 .stock-badge {
@@ -295,13 +404,14 @@ main {
 /* Branch Storefront Profile */
 .business-profile {
   margin: 18px 0 28px;
-  padding: 26px;
+  padding: clamp(28px,4vw,42px);
   display: flex;
   gap: 20px;
   align-items: center;
-  background: var(--surface);
+  background: linear-gradient(125deg,var(--surface-tint),var(--surface) 75%);
   border: 1px solid var(--border);
   border-radius: 16px;
+  box-shadow: 0 16px 38px rgba(20,83,59,.075);
 }
 
 .business-profile:empty {
@@ -407,7 +517,8 @@ main {
   padding: 26px;
   border-radius: 16px;
   border: 1px solid var(--border);
-  background: var(--surface-muted);
+  background: linear-gradient(150deg,var(--surface-tint),var(--surface-muted));
+  box-shadow: 0 16px 34px rgba(20,83,59,.07);
   display: grid;
   gap: 20px;
 }
@@ -625,6 +736,8 @@ main {
   align-items: flex-start;
   gap: 12px;
   min-width: 0;
+  transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+  animation: iwacu-fade-up 340ms var(--ease-out) both;
 }
 
 .queue-card:first-child,
@@ -697,6 +810,11 @@ main {
 /* Orders & Saved Addresses compact workspace + reduced address cards */
 .orders-addresses-page main {
   padding: clamp(14px, 2svh, 20px) 0 22px;
+}
+
+@media (min-width: 900px) {
+  .orders-addresses-page main { padding-bottom: 12px; }
+  .orders-addresses-page .site-footer { display: none; }
 }
 
 .orders-addresses-page .page-title-block {
@@ -833,10 +951,15 @@ main {
   .pill-btn:hover:not(.is-active) {
     background: var(--surface-muted);
     color: var(--text);
+    transform: translateY(-1px);
   }
   .product-card:hover {
     border-color: var(--border-strong);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lift);
+  }
+  .product-card:hover .product-thumb img {
+    transform: scale(1.06);
   }
   .product-title a:hover,
   .breadcrumb a:hover {
@@ -863,6 +986,7 @@ main {
 }
 
 @media (max-width: 720px) {
+  .request-banner-actions { align-items: flex-start; }
   .product-grid,
   .form-row-2,
   .spec-grid {
